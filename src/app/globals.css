@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 48 100% 50%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 48 100% 90%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 354 70% 54%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 48 100% 50%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 8%;          /* #141414 — preto profundo */
+    --foreground: 0 0% 95%;         /* branco quase puro */
+    --card: 0 0% 12%;               /* #1E1E1E — cards levemente mais claros */
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 48 100% 50%;         /* amarelo — mantém igual */
+    --primary-foreground: 0 0% 8%;  /* texto preto sobre amarelo */
+    --secondary: 0 0% 18%;          /* #2D2D2D */
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 48 100% 15%;          /* amarelo bem escuro */
+    --accent-foreground: 48 100% 50%;
+    --destructive: 354 70% 54%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;             /* bordas sutis */
+    --input: 0 0% 18%;
+    --ring: 48 100% 50%;            /* foco amarelo */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+
+  .card-service {
+    @apply bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 border-l-4 border-l-amarelo rounded-lg shadow-sm hover:shadow-md transition-all duration-200 p-6 hover:border-l-[6px];
+  }
+  .btn-primary {
+    @apply bg-amarelo dark:bg-amarelo text-preto dark:text-preto font-semibold px-6 py-3 rounded-lg hover:bg-yellow-400 dark:hover:bg-yellow-300 transition-colors duration-200 inline-flex items-center gap-2;
+  }
+  .btn-secondary {
+    @apply border-2 border-preto dark:border-amarelo text-preto dark:text-amarelo font-semibold px-6 py-3 rounded-lg hover:bg-preto hover:text-white dark:hover:bg-amarelo dark:hover:text-preto transition-colors duration-200 inline-flex items-center gap-2;
+  }
+  .section-title {
+    @apply text-3xl font-bold text-preto dark:text-white mb-4;
+  }
+  .section-subtitle {
+    @apply text-gray-600 dark:text-gray-400 text-lg mb-8;
+  }
+
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFCC00;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e6b800;
+}
+
+@keyframes whatsapp-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.whatsapp-pulse {
+  animation: whatsapp-pulse 2s infinite;
+}
+
+/* Acessibilidade */
+html.font-large {
+  font-size: 18px;
+}
+
+html.font-large .text-sm {
+  font-size: 1rem;
+}
+
+html.font-large .text-base {
+  font-size: 1.125rem;
+}
+
+html.font-large .text-lg {
+  font-size: 1.25rem;
+}
+
+html.font-small {
+  font-size: 14px;
+}
+
+html.high-contrast {
+  filter: contrast(1.4);
+}
+
+html.high-contrast .text-gray-400,
+html.high-contrast .text-gray-500,
+html.high-contrast .text-gray-600 {
+  color: #374151 !important;
+}
