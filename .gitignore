@@ -1,0 +1,14 @@
+# Dependências e artefatos gerados
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+.vercel/
+.DS_Store
+
+# Configuração local e segredos
+.env*
+!/.env.example

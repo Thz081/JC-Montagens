@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # Next.js Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jcmontagem_app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-jcmontagem}:${POSTGRES_PASSWORD:-dbpassword}@db:5432/${POSTGRES_DB:-jcmontagem}
+      - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3000}
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      - NEXT_PUBLIC_WHATSAPP_NUMBER=${NEXT_PUBLIC_WHATSAPP_NUMBER:-5581983187475}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - jcmontagem_network
+
+  # PostgreSQL Database
+  db:
+    image: postgres:16-alpine
+    container_name: jcmontagem_db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-jcmontagem}
+      - POSTGRES_USER=${POSTGRES_USER:-jcmontagem}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-dbpassword}
+      - TZ=America/Recife
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-jcmontagem} -d ${POSTGRES_DB:-jcmontagem}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - jcmontagem_network
+
+volumes:
+  db_data:
+    driver: local
+
+networks:
+  jcmontagem_network:
+    driver: bridge
