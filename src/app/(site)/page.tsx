@@ -6,15 +6,20 @@ import PortfolioCarousel from '@/components/home/PortfolioCarousel'
 import AvaliacoesSection from '@/components/home/AvaliacoesSection'
 import DiferenciaisSection from '@/components/home/DiferenciaisSection'
 import CTASection from '@/components/home/CTASection'
+import { listarTrabalhos } from '@/lib/portfolio'
 
-export default function HomePage() {
+export const revalidate = 300
+
+export default async function HomePage() {
+  const trabalhos = await listarTrabalhos(6)
+
   return (
     <>
       <HeroSectionAnimated />
       <StatsSection />
       <ServicosSection />
       <ComoFunciona />
-      <PortfolioCarousel />
+      {trabalhos.length > 0 && <PortfolioCarousel trabalhos={trabalhos} />}
       <AvaliacoesSection />
       <DiferenciaisSection />
       <CTASection />
