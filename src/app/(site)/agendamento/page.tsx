@@ -543,6 +543,7 @@ export default function AgendamentoPage() {
   const [etapa, setEtapa] = useState(1)
   const [loading, setLoading] = useState(false)
   const [numeroAgendamento, setNumeroAgendamento] = useState('')
+  const [erro, setErro] = useState('')
   const [formData, setFormData] = useState<any>({
     tipoServico: '',
     movelId: undefined,
@@ -589,6 +590,7 @@ export default function AgendamentoPage() {
 
   const handleConfirm = async () => {
     setLoading(true)
+    setErro('')
     try {
       const res = await fetch('/api/agendamentos', {
         method: 'POST',
@@ -599,16 +601,17 @@ export default function AgendamentoPage() {
       const result = await res.json()
 
       if (!res.ok) {
-        alert(`Erro: ${result.error}`)
+        setErro(result.error || 'Não foi possível confirmar. Tente novamente.')
         setLoading(false)
         return
       }
 
       setNumeroAgendamento(result.numeroAgendamento)
+      setLoading(false)
       setEtapa(7)
     } catch (error) {
       console.error('Erro ao confirmar:', error)
-      alert('Erro ao confirmar agendamento')
+      setErro('Erro de conexão. Tente novamente.')
       setLoading(false)
     }
   }
@@ -659,6 +662,11 @@ export default function AgendamentoPage() {
           {etapa === 3 && <Etapa3Data onNext={handleEtapa3} valor={formData.dataServico} />}
           {etapa === 4 && <Etapa4Horario data={formData.dataServico} onNext={handleEtapa4} valor={formData.horaInicio} />}
           {etapa === 5 && <Etapa5Dados onNext={handleEtapa5} valor={formData} />}
+          {etapa === 6 && erro && (
+            <p role="alert" className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+              {erro}
+            </p>
+          )}
           {etapa === 6 && <Etapa6Confirmacao dados={formData} onConfirm={handleConfirm} loading={loading} />}
           {etapa === 7 && <TelaSuccesso numeroAgendamento={numeroAgendamento} dados={formData} />}
         </div>
