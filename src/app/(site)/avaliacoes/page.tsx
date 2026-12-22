@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ExternalLink, Send } from 'lucide-react'
 import StarRating from '@/components/shared/StarRating'
 import { EMPRESA } from '@/lib/constants'
+import PageHero from '@/components/layout/PageHero'
 import { getInitials } from '@/lib/utils'
 
 const avaliacoes = [
@@ -45,12 +46,7 @@ export default function AvaliacoesPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="bg-preto py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Clientes satisfeitos</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Avaliações</h1>
-
+      <PageHero etiqueta="Clientes satisfeitos" titulo="Avaliações">
           <div className="inline-flex items-center gap-3 bg-white/10 border border-white/20 rounded-full px-6 py-3 mt-4">
             <div className="flex">
               {'★★★★★'.split('').map((s, i) => <span key={i} className="text-amarelo text-xl">{s}</span>)}
@@ -60,8 +56,7 @@ export default function AvaliacoesPage() {
               <p className="text-gray-400 text-sm">{EMPRESA.avaliacoesGoogle} avaliações</p>
             </div>
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       {/* Reviews */}
       <section className="py-16 bg-gray-50 dark:bg-gray-800">
