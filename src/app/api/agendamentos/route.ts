@@ -4,7 +4,7 @@ import { db } from '@/lib/db'
 import { agendamentos, bloqueiosAgenda, moveis } from '@/lib/db/schema'
 import { horaParaMinutos, minutosParaHora } from '@/lib/agenda'
 import { checkRateLimit, getClientIP } from '@/lib/rateLimit'
-import { and, eq, ne, sql } from 'drizzle-orm'
+import { and, eq, ne } from 'drizzle-orm'
 import { exigirAdmin } from '@/lib/api-auth'
 
 const agendamentoSchema = z.object({
@@ -35,18 +35,6 @@ const agendamentoSchema = z.object({
   duracaoMin: z.number().int().positive().default(60),
   observacoes: z.string().max(500).optional(),
 })
-
-// Gerar número sequencial do agendamento
-async function gerarNumeroAgendamento(): Promise<string> {
-  const ultimoAgendamento = await db
-    .select({ id: agendamentos.id })
-    .from(agendamentos)
-    .orderBy(sql`${agendamentos.id} DESC`)
-    .limit(1)
-
-  const proximoId = (ultimoAgendamento[0]?.id || 0) + 1
-  return `#${String(proximoId).padStart(4, '0')}`
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -144,9 +132,6 @@ export async function POST(req: NextRequest) {
     // Calcular horaFim
     const horaFim = minutosParaHora(horaFimMin)
 
-    // Gerar número do agendamento
-    const numeroAgendamento = await gerarNumeroAgendamento()
-
     // Criar agendamento
     const resultado = await db.insert(agendamentos).values({
       clienteNome: data.clienteNome,
@@ -165,6 +150,9 @@ export async function POST(req: NextRequest) {
       status: 'pendente',
       origem: 'site',
     }).returning()
+
+    // O número sai do registro salvo, para dois pedidos simultâneos não repetirem
+    const numeroAgendamento = `#${String(resultado[0].id).padStart(4, '0')}`
 
     return NextResponse.json({
       success: true,
