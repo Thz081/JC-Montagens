@@ -77,7 +77,7 @@ export default function ServicosSection() {
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-preto dark:text-white">
                     A partir de{' '}
-                    <span className="text-yellow-600 font-bold text-base">
+                    <span className="text-amarelo-escuro dark:text-amarelo font-bold text-base">
                       R${servico.precoDe.toFixed(2).replace('.', ',')}
                     </span>
                   </span>
