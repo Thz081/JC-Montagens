@@ -100,12 +100,12 @@ export default function ServicosPage() {
                       <Icon className="w-7 h-7 text-amarelo" />
                     </div>
                     <div className="flex-1">
-                      <h2 className="font-bold text-preto text-xl mb-2">{servico.nome}</h2>
+                      <h2 className="font-bold text-preto dark:text-white text-xl mb-2">{servico.nome}</h2>
                       <p className="text-gray-600 dark:text-gray-400 mb-3 leading-relaxed">{servico.descricaoLonga}</p>
                       <div className="flex flex-wrap gap-3 items-center justify-between">
-                        <div className="flex gap-4 text-sm text-gray-500 dark:text-gray-500">
+                        <div className="flex gap-4 text-sm text-gray-500 dark:text-gray-400">
                           <span>⏱ {servico.tempoEstimado}</span>
-                          <span className="font-semibold text-preto">
+                          <span className="font-semibold text-preto dark:text-white">
                             A partir de R${servico.precoDe.toFixed(2).replace('.', ',')}
                           </span>
                         </div>
