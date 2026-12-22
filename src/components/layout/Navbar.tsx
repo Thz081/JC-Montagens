@@ -37,7 +37,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 flex-shrink-0">
             <Image
-              src="/logo/logojc.png"
+              src="/logo/logojc.jpg"
               alt="JC Montagem"
               width={48}
               height={48}

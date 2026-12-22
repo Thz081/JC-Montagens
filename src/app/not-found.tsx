@@ -7,7 +7,7 @@ export default function NotFound() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
       <div className="max-w-md mx-auto text-center">
         <Image
-          src="/logo/logojc.png"
+          src="/logo/logojc.jpg"
           alt="JC Montagem"
           width={80}
           height={80}

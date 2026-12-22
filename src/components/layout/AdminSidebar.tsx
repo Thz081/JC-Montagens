@@ -47,7 +47,7 @@ export default function AdminSidebar() {
       <div className="p-6 border-b border-gray-800">
         <Link href="/admin" className="flex items-center gap-3">
           <Image
-            src="/logo/logojc.png"
+            src="/logo/logojc.jpg"
             alt="JC Montagem"
             width={40}
             height={40}

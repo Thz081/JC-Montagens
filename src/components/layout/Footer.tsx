@@ -14,7 +14,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-4">
               <Image
-                src="/logo/logojc.png"
+                src="/logo/logojc.jpg"
                 alt="JC Montagem"
                 width={48}
                 height={48}

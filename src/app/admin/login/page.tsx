@@ -45,7 +45,7 @@ export default function AdminLoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <Image
-            src="/logo/logojc.png"
+            src="/logo/logojc.jpg"
             alt="JC Montagem"
             width={64}
             height={64}

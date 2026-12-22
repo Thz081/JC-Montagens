@@ -38,7 +38,7 @@ export const jsonLd = {
   url: 'https://jcmontagemdemoveis.com',
   telephone: ['(81) 98318-7475', '(81) 99621-8186'],
   email: 'contato@jcmontagemdemoveis.com',
-  image: 'https://jcmontagemdemoveis.com/logo/logojc.png',
+  image: 'https://jcmontagemdemoveis.com/logo/logojc.jpg',
   priceRange: 'R$',
   currenciesAccepted: 'BRL',
   paymentAccepted: 'Cash, Pix, Credit Card',
