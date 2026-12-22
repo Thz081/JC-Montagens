@@ -2,22 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { db } from '@/lib/db'
 import { agendamentos, bloqueiosAgenda, moveis } from '@/lib/db/schema'
+import { horaParaMinutos, minutosParaHora } from '@/lib/agenda'
 import { checkRateLimit, getClientIP } from '@/lib/rateLimit'
 import { and, eq, gte, lte, sql } from 'drizzle-orm'
 import { exigirAdmin } from '@/lib/api-auth'
-
-// Converter HH:MM para minutos
-function timeToMinutes(timeStr: string): number {
-  const [h, m] = timeStr.split(':').map(Number)
-  return h * 60 + m
-}
-
-// Converter minutos para HH:MM
-function minutesToTime(minutes: number): string {
-  const h = Math.floor(minutes / 60)
-  const m = minutes % 60
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
-}
 
 const agendamentoSchema = z.object({
   clienteNome: z.string()
@@ -113,12 +101,12 @@ export async function POST(req: NextRequest) {
     }
 
     // Validação 4: Verificar conflito de horário
-    const horaInicioMin = timeToMinutes(data.horaInicio)
+    const horaInicioMin = horaParaMinutos(data.horaInicio)
     const horaFimMin = horaInicioMin + data.duracaoMin + 30 // +30min de intervalo
 
     let temConflito = false
     for (const ag of agendamentosDodia) {
-      const agInicioMin = timeToMinutes(ag.horaInicio)
+      const agInicioMin = horaParaMinutos(ag.horaInicio)
       const agFimMin = agInicioMin + ag.duracaoMin
 
       // Verificar sobreposição
@@ -138,8 +126,8 @@ export async function POST(req: NextRequest) {
     // Validação 5: Verificar bloqueios parciais
     for (const bloqueio of bloqueios) {
       if (!bloqueio.diaInteiro && bloqueio.horaInicio && bloqueio.horaFim) {
-        const bloqInicioMin = timeToMinutes(bloqueio.horaInicio)
-        const bloqFimMin = timeToMinutes(bloqueio.horaFim)
+        const bloqInicioMin = horaParaMinutos(bloqueio.horaInicio)
+        const bloqFimMin = horaParaMinutos(bloqueio.horaFim)
 
         if (horaInicioMin < bloqFimMin && horaFimMin > bloqInicioMin) {
           return NextResponse.json(
@@ -151,7 +139,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Calcular horaFim
-    const horaFim = minutesToTime(horaFimMin)
+    const horaFim = minutosParaHora(horaFimMin)
 
     // Gerar número do agendamento
     const numeroAgendamento = await gerarNumeroAgendamento()

@@ -3,35 +3,7 @@ import { db } from '@/lib/db'
 import { agendamentos, bloqueiosAgenda } from '@/lib/db/schema'
 import { and, eq, gte, lte, sql } from 'drizzle-orm'
 import { HORARIOS } from '@/lib/constants'
-
-// Gerar slots de horário disponível
-function generateSlots(abertura: string, fechamento: string, intervalMin = 60): string[] {
-  const slots: string[] = []
-  const [startH, startM] = abertura.split(':').map(Number)
-  const [endH, endM] = fechamento.split(':').map(Number)
-  const startTotal = startH * 60 + startM
-  const endTotal = endH * 60 + endM
-
-  for (let t = startTotal; t < endTotal; t += intervalMin) {
-    const h = Math.floor(t / 60)
-    const m = t % 60
-    slots.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`)
-  }
-  return slots
-}
-
-// Converter tempo HH:MM para minutos desde meia-noite
-function timeToMinutes(timeStr: string): number {
-  const [h, m] = timeStr.split(':').map(Number)
-  return h * 60 + m
-}
-
-// Converter minutos desde meia-noite para HH:MM
-function minutesToTime(minutes: number): string {
-  const h = Math.floor(minutes / 60)
-  const m = minutes % 60
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
-}
+import { gerarHorarios, horaParaMinutos, minutosParaHora } from '@/lib/agenda'
 
 export async function GET(req: NextRequest) {
   try {
@@ -61,7 +33,7 @@ export async function GET(req: NextRequest) {
     }
 
     // Gerar todos os slots possíveis
-    const allSlots = generateSlots(horario.abertura, horario.fechamento, 60)
+    const allSlots = gerarHorarios(horario.abertura, horario.fechamento, 60)
 
     // Buscar agendamentos do dia
     const agendamentosDodia = await db
@@ -122,12 +94,12 @@ export async function GET(req: NextRequest) {
     const slotsOcupados = new Set<string>()
 
     agendamentosDodia.forEach((ag) => {
-      const horaInicioMin = timeToMinutes(ag.horaInicio)
+      const horaInicioMin = horaParaMinutos(ag.horaInicio)
       const horaFimMin = horaInicioMin + ag.duracaoMin
 
       // Marcar todos os minutos ocupados
       for (let t = horaInicioMin; t < horaFimMin; t++) {
-        const slot = minutesToTime(t)
+        const slot = minutosParaHora(t)
         slotsOcupados.add(slot)
       }
     })
@@ -135,11 +107,11 @@ export async function GET(req: NextRequest) {
     // Filtrar slots com bloqueios parciais
     bloqueiosDodia.forEach((b) => {
       if (!b.diaInteiro && b.horaInicio && b.horaFim) {
-        const inicioMin = timeToMinutes(b.horaInicio)
-        const fimMin = timeToMinutes(b.horaFim)
+        const inicioMin = horaParaMinutos(b.horaInicio)
+        const fimMin = horaParaMinutos(b.horaFim)
 
         for (let t = inicioMin; t < fimMin; t++) {
-          const slot = minutesToTime(t)
+          const slot = minutosParaHora(t)
           slotsOcupados.add(slot)
         }
       }
@@ -147,18 +119,18 @@ export async function GET(req: NextRequest) {
 
     // Verificar quais slots estão realmente disponíveis
     const slotsDisponiveis = allSlots.filter((slot) => {
-      const slotMin = timeToMinutes(slot)
+      const slotMin = horaParaMinutos(slot)
       const slotFimMin = slotMin + duracao + intervalo
 
       // Verificar se o slot + duração + intervalo cabe dentro do horário
-      const fechamentoMin = timeToMinutes(horario.fechamento)
+      const fechamentoMin = horaParaMinutos(horario.fechamento)
       if (slotFimMin > fechamentoMin) {
         return false
       }
 
       // Verificar se há conflito com agendamentos/bloqueios
       for (let t = slotMin; t < slotFimMin; t++) {
-        if (slotsOcupados.has(minutesToTime(t))) {
+        if (slotsOcupados.has(minutosParaHora(t))) {
           return false
         }
       }
