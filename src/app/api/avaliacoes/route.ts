@@ -3,6 +3,9 @@ import { z } from 'zod'
 import { db } from '@/lib/db'
 import { avaliacoes } from '@/lib/db/schema'
 import { eq } from 'drizzle-orm'
+import { auth } from '@/lib/auth'
+import { exigirAdmin } from '@/lib/api-auth'
+import { checkRateLimit, getClientIP } from '@/lib/rateLimit'
 
 const avaliacaoSchema = z.object({
   autorNome: z.string().min(2).max(100),
@@ -55,6 +58,10 @@ export async function GET(req: NextRequest) {
     if (aprovada === 'true') {
       results = await db.select().from(avaliacoes).where(eq(avaliacoes.aprovada, true))
     } else {
+      // A lista completa inclui avaliações ainda não aprovadas
+      const negado = await exigirAdmin()
+      if (negado) return negado
+
       results = await db.select().from(avaliacoes)
     }
 
