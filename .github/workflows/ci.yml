@@ -39,3 +39,47 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run ${{ matrix.comando }}
+
+  api:
+    name: Build e API com PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: runner
+          POSTGRES_PASSWORD: local_test
+          POSTGRES_DB: app_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd="pg_isready -U runner -d app_test"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DATABASE_URL: postgresql://runner:local_test@127.0.0.1:5432/app_test
+      NEXTAUTH_URL: http://127.0.0.1:3000
+      NEXTAUTH_SECRET: segredo-usado-somente-neste-teste
+      AUTH_TRUST_HOST: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Criar as tabelas no banco descartável
+        run: npx drizzle-kit push --force
+      - run: npm run build
+      - name: Percorrer a API
+        run: |
+          npx next start > servidor.log 2>&1 &
+          for _ in $(seq 30); do
+            curl -sf http://127.0.0.1:3000/api/health > /dev/null && break
+            sleep 1
+          done
+          npm run test:api
+      - name: Mostrar o log do servidor
+        if: failure()
+        run: cat servidor.log
