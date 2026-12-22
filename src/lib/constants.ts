@@ -20,6 +20,17 @@ export const HORARIOS = {
   domingo: { abertura: '08:00', fechamento: '12:00', label: 'Domingo', taxaAdicional: 20 },
 }
 
+export const CATEGORIAS: Record<string, string> = {
+  quarto: 'Quarto',
+  sala: 'Sala',
+  cozinha: 'Cozinha',
+  escritorio: 'Escritório',
+  banheiro: 'Banheiro',
+  area_varanda: 'Área e varanda',
+  infantil: 'Infantil',
+  outro: 'Outros',
+}
+
 export const AGENDAMENTO = {
   maxPorDia: 5,
   intervaloEntreServicosMin: 30,
