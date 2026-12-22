@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { PlayCircle, CheckCircle2, HelpCircle } from 'lucide-react'
+import { CheckCircle2, HelpCircle } from 'lucide-react'
 import WhatsAppButton from '@/components/shared/WhatsAppButton'
 import { WHATSAPP_MESSAGES } from '@/lib/constants'
 
@@ -105,22 +105,6 @@ export default function TutorialAgendamentoPage() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Vídeo Tutorial */}
-      <section className="py-20 px-4 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900 dark:text-white">Vídeo Tutorial</h2>
-          <div className="aspect-video bg-gray-200 dark:bg-gray-700 rounded-xl overflow-hidden flex items-center justify-center">
-            <div className="text-center">
-              <PlayCircle className="w-20 h-20 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600 dark:text-gray-400 font-medium">Em breve: vídeo tutorial completo</p>
-              <p className="text-gray-500 dark:text-gray-400 text-sm mt-2">
-                Quando o vídeo for gravado, ele aparecerá aqui
-              </p>
-            </div>
           </div>
         </div>
       </section>
