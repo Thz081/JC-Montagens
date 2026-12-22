@@ -90,6 +90,7 @@ export default function AdminLoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -98,7 +99,7 @@ export default function AdminLoginPage() {
             </div>
 
             {error && (
-              <div className="bg-red-900/30 border border-red-800 rounded-lg p-3 text-red-400 text-sm">
+              <div role="alert" className="bg-red-900/30 border border-red-800 rounded-lg p-3 text-red-400 text-sm">
                 {error}
               </div>
             )}
@@ -113,7 +114,7 @@ export default function AdminLoginPage() {
           </form>
         </div>
 
-        <p className="text-center text-gray-600 text-xs mt-6">
+        <p className="text-center text-gray-400 text-xs mt-6">
           JC Montagem © {new Date().getFullYear()}
         </p>
       </div>
