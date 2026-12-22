@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { exigirAdmin } from '@/lib/api-auth'
+import { slugify } from '@/lib/utils'
 import { moveis } from '@/lib/db/schema'
 
 const movelSchema = z.object({
@@ -27,12 +28,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const data = movelSchema.parse(body)
 
-    const slug = data.slug || data.nome
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
+    const slug = data.slug || slugify(data.nome)
 
     await db.insert(moveis).values({
       nome: data.nome,

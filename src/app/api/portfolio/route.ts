@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { exigirAdmin } from '@/lib/api-auth'
+import { slugify } from '@/lib/utils'
 import { portfolio } from '@/lib/db/schema'
 
 const portfolioSchema = z.object({
@@ -24,12 +25,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const data = portfolioSchema.parse(body)
 
-    const slug = data.slug || data.titulo
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
+    const slug = data.slug || slugify(data.titulo)
 
     await db.insert(portfolio).values({
       titulo: data.titulo,
