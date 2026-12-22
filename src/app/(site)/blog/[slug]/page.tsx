@@ -159,7 +159,7 @@ export default function BlogPostPage({ params }: Props) {
             <span className="flex items-center gap-1"><User className="w-4 h-4" /> {post.autorNome}</span>
             <span className="flex items-center gap-1">
               <Calendar className="w-4 h-4" />
-              {new Date(post.publicadoEm).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {new Date(post.publicadoEm).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
             </span>
           </div>
         </div>

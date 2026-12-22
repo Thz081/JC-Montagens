@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Calendar, User } from 'lucide-react'
+import { ArrowRight, Calendar, Hammer, HardHat, TriangleAlert, User } from 'lucide-react'
 import PageHero from '@/components/layout/PageHero'
 
 export const metadata: Metadata = {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 const posts = [
   {
     slug: 'como-montar-guarda-roupa',
+    icone: Hammer,
     titulo: 'Como montar um guarda-roupa: dicas profissionais',
     resumo: 'Aprenda as melhores técnicas para montar um guarda-roupa com segurança e qualidade. Dicas dos profissionais da JC Montagem.',
     fotoCapaUrl: null,
@@ -20,6 +21,7 @@ const posts = [
   },
   {
     slug: 'erros-comuns-montagem-moveis',
+    icone: TriangleAlert,
     titulo: '5 erros comuns na montagem de móveis e como evitá-los',
     resumo: 'Conheça os erros mais frequentes na montagem de móveis e saiba como evitá-los para garantir durabilidade e segurança.',
     fotoCapaUrl: null,
@@ -29,6 +31,7 @@ const posts = [
   },
   {
     slug: 'quando-contratar-montador-profissional',
+    icone: HardHat,
     titulo: 'Quando vale a pena contratar um montador profissional?',
     resumo: 'Descubra em quais situações é mais vantajoso contratar um profissional para montar seus móveis em vez de fazer você mesmo.',
     fotoCapaUrl: null,
@@ -53,9 +56,8 @@ export default function BlogPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.map((post) => (
               <article key={post.slug} className="bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                {/* Cover image placeholder */}
-                <div className="aspect-video bg-gradient-to-br from-gray-200 dark:from-gray-700 to-gray-300 dark:to-gray-800 flex items-center justify-center">
-                  <span className="text-gray-400 text-sm">Imagem em breve</span>
+                <div className="aspect-[3/1] bg-preto border-b-4 border-amarelo flex items-center justify-center">
+                  <post.icone aria-hidden="true" className="w-10 h-10 text-amarelo" />
                 </div>
 
                 <div className="p-6">
@@ -65,7 +67,7 @@ export default function BlogPage() {
                     </span>
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
-                      {new Date(post.publicadoEm).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                      {new Date(post.publicadoEm).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
                     </span>
                   </div>
 
