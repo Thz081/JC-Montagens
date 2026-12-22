@@ -205,12 +205,17 @@ const Etapa3Data = ({ onNext, valor }: any) => {
           </h3>
           <div className="flex gap-2">
             <button
+              type="button"
+              aria-label="Mês anterior"
+              disabled={mes.getFullYear() === hoje.getFullYear() && mes.getMonth() === hoje.getMonth()}
               onClick={() => setMes(new Date(mes.getFullYear(), mes.getMonth() - 1))}
               className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100"
             >
               ←
             </button>
             <button
+              type="button"
+              aria-label="Próximo mês"
               onClick={() => setMes(new Date(mes.getFullYear(), mes.getMonth() + 1))}
               className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100"
             >
@@ -240,6 +245,8 @@ const Etapa3Data = ({ onNext, valor }: any) => {
                 key={dia}
                 onClick={() => onNext(data.toISOString().split('T')[0], true)}
                 disabled={isPassado}
+                aria-label={data.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}
+                aria-pressed={isSelected}
                 className={`p-2 rounded text-sm font-semibold transition-all ${
                   isSelected
                     ? 'bg-amarelo text-black'
