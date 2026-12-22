@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { db } from '@/lib/db'
 import { contatos } from '@/lib/db/schema'
 import { desc } from 'drizzle-orm'
+import { exigirAdmin } from '@/lib/api-auth'
 import { checkRateLimit, getClientIP } from '@/lib/rateLimit'
 
 const contatoSchema = z.object({
@@ -69,7 +70,10 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
-      const results = await db.select().from(contatos)
+    const negado = await exigirAdmin()
+    if (negado) return negado
+
+    const results = await db.select().from(contatos).orderBy(desc(contatos.criadoEm))
     return NextResponse.json({ data: results })
   } catch (error) {
     return NextResponse.json({ error: 'Erro interno' }, { status: 500 })
