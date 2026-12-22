@@ -54,7 +54,7 @@ export default function ServicosSection() {
         {/* Header */}
         <div className="text-center mb-12">
           <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» O que fazemos</p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-preto mb-4">Nossos Serviços</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-preto dark:text-white mb-4">Nossos Serviços</h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
             Soluções completas para montagem, desmontagem e conserto de móveis em Pernambuco.
           </p>
@@ -72,10 +72,10 @@ export default function ServicosSection() {
                 <div className="w-12 h-12 bg-amarelo/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-amarelo transition-colors duration-200">
                   <Icon className="w-6 h-6 text-amarelo group-hover:text-preto transition-colors duration-200" />
                 </div>
-                <h3 className="font-bold text-preto text-lg mb-2">{servico.nome}</h3>
+                <h3 className="font-bold text-preto dark:text-white text-lg mb-2">{servico.nome}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 leading-relaxed">{servico.descricao}</p>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-preto">
+                  <span className="text-sm font-semibold text-preto dark:text-white">
                     A partir de{' '}
                     <span className="text-yellow-600 font-bold text-base">
                       R${servico.precoDe.toFixed(2).replace('.', ',')}
@@ -98,7 +98,7 @@ export default function ServicosSection() {
                     </a>
                     <Link
                       href={`/servicos/${servico.slug}`}
-                      className="text-sm font-medium text-preto hover:text-amarelo transition-colors flex items-center gap-1"
+                      className="text-sm font-medium text-preto dark:text-white hover:text-amarelo transition-colors flex items-center gap-1"
                     >
                       Saiba mais <ArrowRight className="w-3 h-3" />
                     </Link>
