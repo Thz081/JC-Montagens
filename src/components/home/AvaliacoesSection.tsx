@@ -37,7 +37,7 @@ export default function AvaliacoesSection() {
         {/* Header */}
         <div className="text-center mb-12">
           <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Clientes satisfeitos</p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-preto mb-4">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-preto dark:text-white mb-4">
             O que nossos clientes dizem
           </h2>
 
@@ -45,8 +45,8 @@ export default function AvaliacoesSection() {
           <div className="inline-flex items-center gap-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-600 rounded-full px-6 py-3 shadow-sm">
             <StarRating rating={5} size="lg" />
             <div className="text-left">
-              <p className="font-bold text-preto text-lg leading-none">5,0 no Google</p>
-              <p className="text-gray-500 dark:text-gray-500 text-sm">{EMPRESA.avaliacoesGoogle} avaliações</p>
+              <p className="font-bold text-preto dark:text-white text-lg leading-none">5,0 no Google</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">{EMPRESA.avaliacoesGoogle} avaliações</p>
             </div>
           </div>
         </div>
@@ -66,7 +66,7 @@ export default function AvaliacoesSection() {
                   </span>
                 </div>
                 <div>
-                  <p className="font-semibold text-preto text-sm">{avaliacao.autorNome}</p>
+                  <p className="font-semibold text-preto dark:text-white text-sm">{avaliacao.autorNome}</p>
                   <p className="text-gray-400 text-xs">
                     {new Date(avaliacao.data).toLocaleDateString('pt-BR', {
                       month: 'long',
