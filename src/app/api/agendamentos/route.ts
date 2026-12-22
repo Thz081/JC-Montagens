@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { agendamentos, bloqueiosAgenda, moveis } from '@/lib/db/schema'
 import { checkRateLimit, getClientIP } from '@/lib/rateLimit'
 import { and, eq, gte, lte, sql } from 'drizzle-orm'
+import { exigirAdmin } from '@/lib/api-auth'
 
 // Converter HH:MM para minutos
 function timeToMinutes(timeStr: string): number {
@@ -194,6 +195,9 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
+    const negado = await exigirAdmin()
+    if (negado) return negado
+
     const results = await db.select().from(agendamentos)
     return NextResponse.json({ data: results })
   } catch (error) {
