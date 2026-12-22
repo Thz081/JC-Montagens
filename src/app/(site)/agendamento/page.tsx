@@ -339,18 +339,24 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
 
       <form onSubmit={handleSubmit((data) => onNext(data, true))} className="space-y-4">
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Nome *</label>
+          <label htmlFor="clienteNome" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Nome *</label>
           <input
+            id="clienteNome"
+            autoComplete="name"
+            aria-invalid={!!errors.clienteNome}
             {...register('clienteNome')}
             type="text"
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           />
-          {errors.clienteNome && <p className="text-red-600 text-sm mt-1">{String(errors.clienteNome.message)}</p>}
+          {errors.clienteNome && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteNome.message)}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Telefone *</label>
+          <label htmlFor="clienteTelefone" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Telefone *</label>
           <input
+            id="clienteTelefone"
+            autoComplete="tel"
+            aria-invalid={!!errors.clienteTelefone}
             {...register('clienteTelefone', {
               onChange: (e) => setValue('clienteTelefone', formatarTelefone(e.target.value)),
             })}
@@ -358,22 +364,27 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
             placeholder="(81) 99999-9999"
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           />
-          {errors.clienteTelefone && <p className="text-red-600 text-sm mt-1">{String(errors.clienteTelefone.message)}</p>}
+          {errors.clienteTelefone && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteTelefone.message)}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Email</label>
+          <label htmlFor="clienteEmail" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Email</label>
           <input
+            id="clienteEmail"
+            autoComplete="email"
+            aria-invalid={!!errors.clienteEmail}
             {...register('clienteEmail')}
             type="email"
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           />
-          {errors.clienteEmail && <p className="text-red-600 text-sm mt-1">{String(errors.clienteEmail.message)}</p>}
+          {errors.clienteEmail && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteEmail.message)}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Cidade *</label>
+          <label htmlFor="clienteCidade" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Cidade *</label>
           <select
+            id="clienteCidade"
+            aria-invalid={!!errors.clienteCidade}
             {...register('clienteCidade')}
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           >
@@ -382,22 +393,26 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
             <option value="recife">Recife</option>
             <option value="cabo">Cabo de Santo Agostinho</option>
           </select>
-          {errors.clienteCidade && <p className="text-red-600 text-sm mt-1">{String(errors.clienteCidade.message)}</p>}
+          {errors.clienteCidade && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteCidade.message)}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Endereço *</label>
+          <label htmlFor="clienteEndereco" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Endereço *</label>
           <input
+            id="clienteEndereco"
+            autoComplete="street-address"
+            aria-invalid={!!errors.clienteEndereco}
             {...register('clienteEndereco')}
             type="text"
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           />
-          {errors.clienteEndereco && <p className="text-red-600 text-sm mt-1">{String(errors.clienteEndereco.message)}</p>}
+          {errors.clienteEndereco && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteEndereco.message)}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Complemento</label>
+          <label htmlFor="clienteComplemento" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Complemento</label>
           <input
+            id="clienteComplemento"
             {...register('clienteComplemento')}
             type="text"
             placeholder="Apto, bloco, etc..."
@@ -406,8 +421,9 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Observações</label>
+          <label htmlFor="clienteObservacoes" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Observações</label>
           <textarea
+            id="clienteObservacoes"
             {...register('clienteObservacoes')}
             placeholder="Algo que devemos saber?"
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo min-h-24"
