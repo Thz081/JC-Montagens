@@ -24,7 +24,7 @@ export const defaultMetadata: Metadata = {
     locale: 'pt_BR',
     url: 'https://jcmontagemdemoveis.com',
     siteName: 'JC Montagem',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
+    images: [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'JC Montagem' }],
   },
   robots: { index: true, follow: true },
 }
