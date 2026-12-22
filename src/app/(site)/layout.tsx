@@ -10,8 +10,14 @@ export default function SiteLayout({
 }) {
   return (
     <>
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-amarelo focus:text-black focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold"
+      >
+        Pular para o conteúdo
+      </a>
       <Navbar />
-      <main className="min-h-screen">{children}</main>
+      <main id="conteudo" tabIndex={-1} className="min-h-screen">{children}</main>
       <Footer />
       <WhatsAppButton />
       <AccessibilityButton />
