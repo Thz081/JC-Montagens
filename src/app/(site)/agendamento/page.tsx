@@ -646,7 +646,7 @@ export default function AgendamentoPage() {
         {/* Stepper */}
         {etapa < 7 && (
           <div className="mb-12">
-            <div className="flex justify-between mb-4">
+            <div aria-hidden="true" className="flex justify-between mb-4">
               {[1, 2, 3, 4, 5, 6].map((step) => (
                 <div
                   key={step}
@@ -656,7 +656,7 @@ export default function AgendamentoPage() {
                 />
               ))}
             </div>
-            <p className="text-center text-sm text-gray-600 dark:text-gray-400">
+            <p role="status" className="text-center text-sm text-gray-600 dark:text-gray-400">
               Etapa {etapa} de 6
             </p>
           </div>
