@@ -149,7 +149,7 @@ export default function Footer() {
             </ul>
 
             <div className="mt-4">
-              <p className="text-xs text-gray-500 dark:text-gray-500 mb-2">Cidades atendidas:</p>
+              <p className="text-xs text-gray-400 mb-2">Cidades atendidas:</p>
               {EMPRESA.cidades.map((cidade) => (
                 <span
                   key={cidade}
@@ -164,7 +164,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 dark:text-gray-500 text-sm text-center sm:text-left">
+          <p className="text-gray-400 text-sm text-center sm:text-left">
             © {currentYear} JC Montagem. Todos os direitos reservados.
           </p>
           <a
