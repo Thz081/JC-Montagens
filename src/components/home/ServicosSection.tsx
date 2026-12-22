@@ -74,14 +74,14 @@ export default function ServicosSection() {
                 </div>
                 <h3 className="font-bold text-preto dark:text-white text-lg mb-2">{servico.nome}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 leading-relaxed">{servico.descricao}</p>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                   <span className="text-sm font-semibold text-preto dark:text-white">
                     A partir de{' '}
                     <span className="text-amarelo-escuro dark:text-amarelo font-bold text-base">
                       R${servico.precoDe.toFixed(2).replace('.', ',')}
                     </span>
                   </span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-4 whitespace-nowrap">
 
                     <a
                       href={`https://wa.me/${EMPRESA.whatsapp1}?text=${encodeURIComponent(
