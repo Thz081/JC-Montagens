@@ -39,6 +39,7 @@ export default function PortfolioCarousel() {
             <button
               key={item.id}
               onClick={() => openLightbox(index)}
+              aria-label={`Ampliar ${item.titulo}, ${item.cidade}`}
               className="relative aspect-square overflow-hidden rounded-lg group cursor-pointer bg-gray-200"
             >
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex items-end p-3">
@@ -67,15 +68,21 @@ export default function PortfolioCarousel() {
       {lightboxIndex !== null && (
         <div
           className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={placeholderItems[lightboxIndex].titulo}
           onClick={closeLightbox}
         >
           <button
+            autoFocus
+            aria-label="Fechar"
             onClick={closeLightbox}
             className="absolute top-4 right-4 text-white hover:text-amarelo transition-colors"
           >
             <X className="w-8 h-8" />
           </button>
           <button
+            aria-label="Trabalho anterior"
             onClick={(e) => { e.stopPropagation(); prevImage() }}
             className="absolute left-4 text-white hover:text-amarelo transition-colors"
           >
@@ -91,6 +98,7 @@ export default function PortfolioCarousel() {
             </div>
           </div>
           <button
+            aria-label="Próximo trabalho"
             onClick={(e) => { e.stopPropagation(); nextImage() }}
             className="absolute right-4 text-white hover:text-amarelo transition-colors"
           >
