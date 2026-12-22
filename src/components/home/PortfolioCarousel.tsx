@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, X, ChevronLeft, ChevronRight } from 'lucide-react'
 
 // Placeholder images until real portfolio is added
@@ -22,6 +22,19 @@ export default function PortfolioCarousel() {
   const closeLightbox = () => setLightboxIndex(null)
   const prevImage = () => setLightboxIndex((i) => (i !== null ? (i - 1 + placeholderItems.length) % placeholderItems.length : null))
   const nextImage = () => setLightboxIndex((i) => (i !== null ? (i + 1) % placeholderItems.length : null))
+
+  const aberto = lightboxIndex !== null
+  useEffect(() => {
+    if (!aberto) return
+    const total = placeholderItems.length
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIndex(null)
+      if (e.key === 'ArrowLeft') setLightboxIndex((i) => (i !== null ? (i - 1 + total) % total : null))
+      if (e.key === 'ArrowRight') setLightboxIndex((i) => (i !== null ? (i + 1) % total : null))
+    }
+    document.addEventListener('keydown', aoTeclar)
+    return () => document.removeEventListener('keydown', aoTeclar)
+  }, [aberto])
 
   return (
     <section className="py-16 bg-white dark:bg-gray-900">
