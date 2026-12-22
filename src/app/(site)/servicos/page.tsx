@@ -88,7 +88,7 @@ export default function ServicosPage() {
             {servicos.map((servico) => {
               const Icon = servico.icon
               return (
-                <div key={servico.slug} className="card-service">
+                <div key={servico.slug} className="card-service h-full">
                   <div className="flex items-start gap-4">
                     <div className="w-14 h-14 bg-amarelo/10 rounded-xl flex items-center justify-center flex-shrink-0">
                       <Icon className="w-7 h-7 text-amarelo" />
@@ -105,7 +105,7 @@ export default function ServicosPage() {
                         </div>
                         <div className="flex gap-2">
                           <a
-                            href={getWhatsAppUrl(WHATSAPP_MESSAGES.padrao)}
+                            href={getWhatsAppUrl(WHATSAPP_MESSAGES.porServico[servico.slug] ?? WHATSAPP_MESSAGES.padrao)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-primary text-sm py-2 px-4"
