@@ -14,8 +14,10 @@ export function formatCurrency(value: number | string): string {
 }
 
 export function formatDate(date: string | Date): string {
+  // Datas sem horário são lidas em UTC; formatar no fuso local mostraria o dia anterior
+  const somenteData = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)
   const d = typeof date === 'string' ? new Date(date) : date
-  return new Intl.DateTimeFormat('pt-BR').format(d)
+  return new Intl.DateTimeFormat('pt-BR', somenteData ? { timeZone: 'UTC' } : undefined).format(d)
 }
 
 export function slugify(text: string): string {
