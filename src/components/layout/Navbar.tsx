@@ -31,7 +31,7 @@ export default function Navbar() {
   }, [isOpen])
 
   return (
-    <header className="sticky top-0 z-50 bg-white dark:bg-gray-900 dark:bg-gray-900 shadow-sm border-b border-gray-100 dark:border-gray-700 dark:border-gray-800">
+    <header className="sticky top-0 z-50 bg-white dark:bg-gray-900 shadow-sm border-b border-gray-100 dark:border-gray-700 dark:border-gray-800">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -45,8 +45,8 @@ export default function Navbar() {
               priority
             />
             <div className="hidden sm:block">
-              <p className="font-bold text-preto text-lg leading-tight">JC Montagem</p>
-              <p className="text-xs text-gray-500 dark:text-gray-500 leading-tight">Seu móvel pronto, do jeito certo.</p>
+              <p className="font-bold text-preto dark:text-white text-lg leading-tight">JC Montagem</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-tight">Seu móvel pronto, do jeito certo.</p>
             </div>
           </Link>
 
@@ -56,7 +56,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-gray-700 hover:text-preto font-medium text-sm transition-colors duration-200 hover:underline decoration-amarelo decoration-2 underline-offset-4"
+                className="text-gray-700 dark:text-gray-300 hover:text-preto dark:hover:text-white font-medium text-sm transition-colors duration-200 hover:underline decoration-amarelo decoration-2 underline-offset-4"
               >
                 {link.label}
               </Link>
@@ -67,14 +67,14 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             <a
               href={`tel:${EMPRESA.telefone1.replace(/\D/g, '')}`}
-              className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 dark:text-gray-400 hover:text-preto dark:hover:text-white transition-colors"
+              className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 hover:text-preto dark:hover:text-white transition-colors"
             >
               <Phone className="w-4 h-4" />
               <span className="hidden lg:inline">{EMPRESA.telefone1}</span>
             </a>
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
               aria-label="Alternar modo escuro"
             >
               {theme === 'dark' ? (
@@ -95,7 +95,7 @@ export default function Navbar() {
           <div className="md:hidden flex items-center gap-2">
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
               aria-label="Alternar modo escuro"
             >
               {theme === 'dark' ? (
@@ -106,7 +106,7 @@ export default function Navbar() {
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
               aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={isOpen}
               aria-controls="menu-principal"
@@ -118,13 +118,13 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div id="menu-principal" className="md:hidden border-t border-gray-100 dark:border-gray-700 dark:border-gray-800 py-4 space-y-2 bg-white dark:bg-gray-900 dark:bg-gray-900">
+          <div id="menu-principal" className="md:hidden border-t border-gray-100 dark:border-gray-700 dark:border-gray-800 py-4 space-y-2 bg-white dark:bg-gray-900">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block px-4 py-2 text-gray-700 hover:bg-amarelo-claro hover:text-preto rounded-lg font-medium transition-colors"
+                className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-amarelo-claro dark:hover:bg-gray-700 hover:text-preto dark:hover:text-white rounded-lg font-medium transition-colors"
               >
                 {link.label}
               </Link>
