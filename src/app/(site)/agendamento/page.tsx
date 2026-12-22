@@ -583,6 +583,11 @@ export default function AgendamentoPage() {
     clienteObservacoes: '',
   })
 
+  // Cada etapa tem uma altura; sem isso a pessoa pode cair no rodapé
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [etapa])
+
   const handleEtapa1 = (valor: string) => {
     setFormData({ ...formData, tipoServico: valor })
     setEtapa(2)
