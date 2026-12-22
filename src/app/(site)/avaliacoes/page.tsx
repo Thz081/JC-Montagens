@@ -19,18 +19,27 @@ export default function AvaliacoesPage() {
   const [form, setForm] = useState({ nome: '', nota: 5, texto: '' })
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [erro, setErro] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
+    setErro('')
     try {
       const res = await fetch('/api/avaliacoes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ autorNome: form.nome, nota: form.nota, texto: form.texto }),
       })
-      if (res.ok) setSuccess(true)
-    } catch {}
+      if (res.ok) {
+        setSuccess(true)
+      } else {
+        const data = await res.json().catch(() => null)
+        setErro(data?.error || 'Não foi possível enviar a avaliação. Tente novamente.')
+      }
+    } catch {
+      setErro('Erro de conexão. Tente novamente.')
+    }
     setLoading(false)
   }
 
@@ -157,6 +166,11 @@ export default function AvaliacoesPage() {
                     placeholder="Conte sua experiência..."
                   />
                 </div>
+                {erro && (
+                  <p role="alert" className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
+                    {erro}
+                  </p>
+                )}
                 <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
                   <Send className="w-4 h-4" /> {loading ? 'Enviando...' : 'Enviar avaliação'}
                 </button>
