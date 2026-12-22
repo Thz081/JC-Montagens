@@ -73,7 +73,7 @@ export default function ContatoPage() {
                   <p className="text-green-700">Entraremos em contato em breve.</p>
                   <button
                     onClick={() => setSuccess(false)}
-                    className="mt-4 text-sm text-green-600 underline"
+                    className="mt-4 text-sm text-green-700 dark:text-green-400 underline"
                   >
                     Enviar outra mensagem
                   </button>
@@ -170,7 +170,7 @@ export default function ContatoPage() {
                       href={getWhatsAppUrl(WHATSAPP_MESSAGES.padrao)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-green-600 font-medium hover:underline"
+                      className="text-green-700 dark:text-green-400 font-medium hover:underline"
                     >
                       WhatsApp
                     </a>
