@@ -1,89 +1,55 @@
 import type { Metadata } from 'next'
-import { getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/lib/constants'
+import Link from 'next/link'
+import { Camera } from 'lucide-react'
+import PageHero from '@/components/layout/PageHero'
+import GaleriaPortfolio from '@/components/portfolio/GaleriaPortfolio'
+import { EMPRESA, getWhatsAppUrl } from '@/lib/constants'
+import { listarTrabalhos } from '@/lib/portfolio'
+
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Portfólio de Trabalhos',
   description: 'Veja nossos trabalhos de montagem de móveis realizados em Jaboatão dos Guararapes, Recife e Cabo de Santo Agostinho.',
 }
 
-const categorias = ['Todos', 'Quarto', 'Sala', 'Cozinha', 'Escritório', 'Banheiro', 'Infantil']
+export default async function PortfolioPage() {
+  const trabalhos = await listarTrabalhos()
 
-// Placeholder items
-const portfolioItems = Array.from({ length: 12 }, (_, i) => ({
-  id: i + 1,
-  titulo: `Projeto ${i + 1}`,
-  slug: `projeto-${i + 1}`,
-  categoria: categorias[Math.floor(Math.random() * (categorias.length - 1)) + 1],
-  cidade: ['Jaboatão dos Guararapes', 'Recife', 'Cabo de Santo Agostinho'][i % 3],
-  dataServico: '2026-01-15',
-}))
-
-export default function PortfolioPage() {
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="bg-preto py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Resultados reais</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Portfólio</h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Confira alguns dos trabalhos que realizamos para nossos clientes em Pernambuco.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        etiqueta="Nossos trabalhos"
+        titulo="Portfólio"
+        descricao="Serviços realizados para nossos clientes em Pernambuco."
+      />
 
-      {/* Filter */}
-      <section className="py-8 bg-white dark:bg-gray-900 border-b">
+      <section className="py-16 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-2 justify-center">
-            {categorias.map((cat) => (
-              <button
-                key={cat}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                  cat === 'Todos'
-                    ? 'bg-amarelo text-preto'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-amarelo-claro dark:hover:bg-gray-700 hover:text-preto dark:hover:text-white'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+          {trabalhos.length > 0 ? (
+            <GaleriaPortfolio trabalhos={trabalhos} />
+          ) : (
+            <div className="max-w-xl mx-auto text-center">
+              <Camera aria-hidden="true" className="w-12 h-12 mx-auto mb-4 text-amarelo-escuro dark:text-amarelo" />
+              <h2 className="text-2xl font-bold text-preto dark:text-white mb-3">Estamos organizando as fotos</h2>
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
+                Enquanto isso, veja nossos serviços recentes no Instagram.
+              </p>
+              <a href={EMPRESA.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                Abrir o Instagram
+              </a>
+            </div>
+          )}
 
-      {/* Grid */}
-      <section className="py-12 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="columns-2 sm:columns-3 lg:columns-4 gap-4 space-y-4">
-            {portfolioItems.map((item) => (
-              <div
-                key={item.id}
-                className="break-inside-avoid bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden group cursor-pointer hover:shadow-lg transition-shadow"
-                style={{ height: `${200 + (item.id % 3) * 80}px` }}
-              >
-                <div className="w-full h-full bg-gradient-to-br from-gray-200 dark:from-gray-700 to-gray-300 dark:to-gray-800 flex flex-col items-center justify-center p-4 relative">
-                  <div className="absolute inset-0 bg-preto/0 group-hover:bg-preto/40 transition-colors duration-300 flex items-end p-3">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <p className="text-white font-semibold text-sm">{item.titulo}</p>
-                      <p className="text-gray-300 text-xs">{item.categoria} · {item.cidade}</p>
-                    </div>
-                  </div>
-                  <span className="text-gray-400 text-sm font-medium">{item.categoria}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center mt-10">
-            <p className="text-gray-500 dark:text-gray-400 text-sm mb-4">Mostrando 12 de 12 projetos</p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4 mt-12">
+            <Link href="/agendamento" className="btn-primary justify-center">Agendar um serviço</Link>
             <a
-              href={getWhatsAppUrl(WHATSAPP_MESSAGES.padrao)}
+              href={getWhatsAppUrl('Olá! Vi o portfólio da JC Montagem e gostaria de um orçamento.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary"
+              className="btn-secondary justify-center"
             >
-              Quero um serviço igual → WhatsApp
+              Pedir orçamento no WhatsApp
             </a>
           </div>
         </div>
