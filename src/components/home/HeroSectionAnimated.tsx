@@ -65,7 +65,7 @@ export default function HeroSectionAnimated() {
 
         {/* Title */}
         <motion.h1
-          className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-4 leading-tight"
+          className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-4 leading-tight text-balance"
           variants={itemVariants}
         >
           Seu móvel pronto,{' '}
