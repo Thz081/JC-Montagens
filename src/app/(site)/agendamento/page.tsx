@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { agendamentoCompleteSchema, type AgendamentoCompleteInput } from '@/lib/validations/agendamento-form'
 import { formatarTelefone } from '@/lib/utils'
+import { getWhatsAppUrl } from '@/lib/constants'
 
 // Componentes de etapa
 const Etapa1Servico = ({ onNext, valor }: any) => {
@@ -521,7 +522,7 @@ const TelaSuccesso = ({ numeroAgendamento, dados }: any) => {
 
       <div className="flex gap-3 pt-4">
         <a
-          href={`https://wa.me/5581983187475?text=Olá! Acabei de fazer o agendamento ${numeroAgendamento} pelo site.`}
+          href={getWhatsAppUrl(`Olá! Acabei de fazer o agendamento ${numeroAgendamento} pelo site.`)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600"
