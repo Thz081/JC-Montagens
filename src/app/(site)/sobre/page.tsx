@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { MapPin, Phone, Star } from 'lucide-react'
 import { EMPRESA, getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/lib/constants'
+import PageHero from '@/components/layout/PageHero'
 
 export const metadata: Metadata = {
   title: 'Sobre a JC Montagem',
@@ -10,16 +11,11 @@ export const metadata: Metadata = {
 export default function SobrePage() {
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="bg-preto py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Nossa história</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Sobre a JC Montagem</h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Mais de 5 anos servindo Pernambuco com qualidade, pontualidade e compromisso.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        etiqueta="Nossa história"
+        titulo="Sobre a JC Montagem"
+        descricao="Mais de 5 anos servindo Pernambuco com qualidade, pontualidade e compromisso."
+      />
 
       {/* Story */}
       <section className="py-16 bg-white dark:bg-gray-900">
