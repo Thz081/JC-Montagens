@@ -27,7 +27,7 @@ export default function AvaliacoesPage() {
       const res = await fetch('/api/avaliacoes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, fonte: 'site' }),
+        body: JSON.stringify({ autorNome: form.nome, nota: form.nota, texto: form.texto }),
       })
       if (res.ok) setSuccess(true)
     } catch {}
