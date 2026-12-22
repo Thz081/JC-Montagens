@@ -10,8 +10,8 @@ export default function HeroSectionAnimated() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
+        staggerChildren: 0.08,
+        delayChildren: 0.05,
       },
     },
   }
@@ -21,7 +21,7 @@ export default function HeroSectionAnimated() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: 'easeOut' },
+      transition: { duration: 0.4, ease: 'easeOut' },
     },
   }
 
