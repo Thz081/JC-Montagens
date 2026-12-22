@@ -131,10 +131,11 @@ export default function AvaliacoesPage() {
             ) : (
               <form onSubmit={handleSubmit} className="bg-white rounded-xl p-6 shadow-sm space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Seu nome</label>
+                  <label htmlFor="avaliacao-nome" className="block text-sm font-medium text-gray-700 mb-1">Seu nome</label>
                   <input
                     type="text"
                     required
+                    id="avaliacao-nome"
                     value={form.nome}
                     onChange={(e) => setForm({ ...form, nome: e.target.value })}
                     className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo"
@@ -142,13 +143,15 @@ export default function AvaliacoesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Nota</label>
-                  <div className="flex gap-2">
+                  <p id="avaliacao-nota" className="block text-sm font-medium text-gray-700 mb-2">Nota</p>
+                  <div role="group" aria-labelledby="avaliacao-nota" className="flex gap-2">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <button
                         key={n}
                         type="button"
                         onClick={() => setForm({ ...form, nota: n })}
+                        aria-label={`${n} ${n === 1 ? 'estrela' : 'estrelas'}`}
+                        aria-pressed={form.nota === n}
                         className={`text-2xl transition-transform hover:scale-110 ${n <= form.nota ? 'text-amarelo' : 'text-gray-300'}`}
                       >
                         ★
@@ -157,9 +160,10 @@ export default function AvaliacoesPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Comentário</label>
+                  <label htmlFor="avaliacao-texto" className="block text-sm font-medium text-gray-700 mb-1">Comentário</label>
                   <textarea
                     rows={3}
+                    id="avaliacao-texto"
                     value={form.texto}
                     onChange={(e) => setForm({ ...form, texto: e.target.value })}
                     className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo resize-none"
