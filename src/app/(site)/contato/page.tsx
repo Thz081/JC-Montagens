@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { useState } from 'react'
 import { Phone, Mail, MapPin, Clock, Instagram, Send } from 'lucide-react'
 import { EMPRESA, HORARIOS, getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/lib/constants'
+import PageHero from '@/components/layout/PageHero'
 
 // Note: metadata export won't work in client components - moved to layout or separate file
 // export const metadata: Metadata = { ... }
@@ -50,14 +51,11 @@ export default function ContatoPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="bg-preto py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Fale conosco</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Contato</h1>
-          <p className="text-gray-400 text-lg">Entre em contato e agende seu serviço.</p>
-        </div>
-      </section>
+      <PageHero
+        etiqueta="Fale conosco"
+        titulo="Contato"
+        descricao="Entre em contato e agende seu serviço."
+      />
 
       <section className="py-16 bg-white dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
