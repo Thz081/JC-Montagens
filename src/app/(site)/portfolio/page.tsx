@@ -33,7 +33,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* Filter */}
-      <section className="py-8 bg-white border-b">
+      <section className="py-8 bg-white dark:bg-gray-900 border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-2 justify-center">
             {categorias.map((cat) => (
@@ -42,7 +42,7 @@ export default function PortfolioPage() {
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                   cat === 'Todos'
                     ? 'bg-amarelo text-preto'
-                    : 'bg-gray-100 text-gray-600 hover:bg-amarelo-claro hover:text-preto'
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-amarelo-claro dark:hover:bg-gray-700 hover:text-preto dark:hover:text-white'
                 }`}
               >
                 {cat}
@@ -53,16 +53,16 @@ export default function PortfolioPage() {
       </section>
 
       {/* Grid */}
-      <section className="py-12 bg-gray-50">
+      <section className="py-12 bg-gray-50 dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="columns-2 sm:columns-3 lg:columns-4 gap-4 space-y-4">
             {portfolioItems.map((item) => (
               <div
                 key={item.id}
-                className="break-inside-avoid bg-gray-200 rounded-lg overflow-hidden group cursor-pointer hover:shadow-lg transition-shadow"
+                className="break-inside-avoid bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden group cursor-pointer hover:shadow-lg transition-shadow"
                 style={{ height: `${200 + (item.id % 3) * 80}px` }}
               >
-                <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex flex-col items-center justify-center p-4 relative">
+                <div className="w-full h-full bg-gradient-to-br from-gray-200 dark:from-gray-700 to-gray-300 dark:to-gray-800 flex flex-col items-center justify-center p-4 relative">
                   <div className="absolute inset-0 bg-preto/0 group-hover:bg-preto/40 transition-colors duration-300 flex items-end p-3">
                     <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <p className="text-white font-semibold text-sm">{item.titulo}</p>
@@ -76,7 +76,7 @@ export default function PortfolioPage() {
           </div>
 
           <div className="text-center mt-10">
-            <p className="text-gray-500 text-sm mb-4">Mostrando 12 de 12 projetos</p>
+            <p className="text-gray-500 dark:text-gray-400 text-sm mb-4">Mostrando 12 de 12 projetos</p>
             <a
               href={getWhatsAppUrl(WHATSAPP_MESSAGES.padrao)}
               target="_blank"
