@@ -9,6 +9,7 @@ interface RateLimitConfig {
 const LIMITS: Record<string, RateLimitConfig> = {
   contato: { maxRequests: 3, windowSeconds: 600 },       // 3 req / 10 min
   agendamento: { maxRequests: 5, windowSeconds: 1800 },  // 5 req / 30 min
+  avaliacao: { maxRequests: 3, windowSeconds: 600 },     // 3 req / 10 min
   login: { maxRequests: 5, windowSeconds: 900 },         // 5 req / 15 min
   geral: { maxRequests: 60, windowSeconds: 60 },         // 60 req / 1 min
 }
