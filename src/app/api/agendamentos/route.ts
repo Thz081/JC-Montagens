@@ -162,7 +162,7 @@ export async function POST(req: NextRequest) {
       clienteTelefone: data.clienteTelefone,
       clienteEmail: data.clienteEmail || null,
       clienteCidade: data.clienteCidade,
-      clienteEndereco: data.clienteEndereco,
+      clienteEndereco: [data.clienteEndereco, data.clienteComplemento].filter(Boolean).join(' - '),
       tipoServico: data.tipoServico,
       movelId: data.movelId || null,
       descricaoCustomizada: data.descricaoCustomizada || null,
