@@ -101,7 +101,7 @@ export default function AvaliacoesPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-preto dark:text-white text-sm">{av.autorNome}</p>
-                    <p className="text-gray-400 text-xs">{new Date(av.data).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
+                    <p className="text-gray-500 dark:text-gray-400 text-xs">{new Date(av.data).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
                   </div>
                 </div>
                 <StarRating rating={av.nota} size="sm" />
