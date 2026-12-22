@@ -205,22 +205,22 @@ export default function ServicoPage({ params }: Props) {
             <div className="lg:col-span-2">
               <div className="prose prose-gray max-w-none">
                 {servico.descricaoLonga.split('\n\n').map((paragraph, i) => (
-                  <p key={i} className="text-gray-600 leading-relaxed mb-4">{paragraph}</p>
+                  <p key={i} className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{paragraph}</p>
                 ))}
               </div>
 
               {/* FAQ */}
               {servico.faq.length > 0 && (
                 <div className="mt-10">
-                  <h2 className="text-2xl font-bold text-preto mb-6">Perguntas frequentes</h2>
+                  <h2 className="text-2xl font-bold text-preto dark:text-white mb-6">Perguntas frequentes</h2>
                   <div className="space-y-4">
                     {servico.faq.map((item, i) => (
-                      <div key={i} className="bg-gray-50 rounded-lg p-5">
-                        <h3 className="font-semibold text-preto mb-2 flex items-start gap-2">
+                      <div key={i} className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5">
+                        <h3 className="font-semibold text-preto dark:text-white mb-2 flex items-start gap-2">
                           <CheckCircle className="w-5 h-5 text-amarelo flex-shrink-0 mt-0.5" />
                           {item.pergunta}
                         </h3>
-                        <p className="text-gray-600 text-sm pl-7">{item.resposta}</p>
+                        <p className="text-gray-600 dark:text-gray-400 text-sm pl-7">{item.resposta}</p>
                       </div>
                     ))}
                   </div>
@@ -230,15 +230,15 @@ export default function ServicoPage({ params }: Props) {
 
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <div className="bg-amarelo-claro border border-amarelo/30 rounded-xl p-6 sticky top-24">
-                <h3 className="font-bold text-preto text-lg mb-4">Solicitar orçamento</h3>
+              <div className="bg-amarelo-claro dark:bg-amarelo/10 border border-amarelo/30 rounded-xl p-6 sticky top-24">
+                <h3 className="font-bold text-preto dark:text-white text-lg mb-4">Solicitar orçamento</h3>
 
                 <div className="space-y-3 mb-6">
-                  <div className="flex items-center gap-2 text-sm text-gray-700">
+                  <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                     <DollarSign className="w-4 h-4 text-amarelo" />
                     <span>A partir de <strong>R${servico.precoDe.toFixed(2).replace('.', ',')}</strong></span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-700">
+                  <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                     <Clock className="w-4 h-4 text-amarelo" />
                     <span>Tempo estimado: <strong>{servico.tempoEstimado}</strong></span>
                   </div>
@@ -253,7 +253,7 @@ export default function ServicoPage({ params }: Props) {
                   Pedir orçamento via WhatsApp
                 </a>
 
-                <p className="text-xs text-gray-500 mt-3 text-center">
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 text-center">
                   Orçamento gratuito e sem compromisso
                 </p>
               </div>
