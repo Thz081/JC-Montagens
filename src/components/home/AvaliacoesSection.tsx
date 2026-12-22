@@ -36,7 +36,7 @@ export default function AvaliacoesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Clientes satisfeitos</p>
+          <p className="text-amarelo-escuro dark:text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Clientes satisfeitos</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-preto dark:text-white mb-4">
             O que nossos clientes dizem
           </h2>

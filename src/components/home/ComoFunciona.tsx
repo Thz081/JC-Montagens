@@ -27,7 +27,7 @@ export default function ComoFunciona() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Simples e rápido</p>
+          <p className="text-amarelo-escuro dark:text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Simples e rápido</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-preto dark:text-white mb-4">Como funciona?</h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-xl mx-auto">
             Em poucos passos, seu móvel estará montado com qualidade profissional.

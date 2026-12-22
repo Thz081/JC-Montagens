@@ -41,7 +41,7 @@ export default function PortfolioCarousel() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Resultados reais</p>
+          <p className="text-amarelo-escuro dark:text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Resultados reais</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-preto dark:text-white mb-4">Nossos trabalhos</h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg">Veja alguns dos projetos que realizamos para nossos clientes.</p>
         </div>
