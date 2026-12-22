@@ -26,10 +26,10 @@ export default function HeroSectionAnimated() {
   }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-preto">
-      <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: "url('/images/hero-bg.jpg')" }} />
+    <section className="relative min-h-[85svh] py-20 flex items-center justify-center overflow-hidden bg-preto">
+      <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-80" style={{ backgroundImage: "url('/images/hero-bg.jpg')" }} />
       {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/75" />
 
       {/* Content */}
       <motion.div
@@ -74,7 +74,7 @@ export default function HeroSectionAnimated() {
 
         {/* Subtitle */}
         <motion.p
-          className="text-lg sm:text-xl text-gray-300 mb-8 max-w-2xl mx-auto"
+          className="text-lg sm:text-xl text-gray-100 mb-8 max-w-2xl mx-auto"
           variants={itemVariants}
         >
           Montagem, desmontagem e conserto de móveis com profissionais experientes e certificados.
@@ -95,7 +95,7 @@ export default function HeroSectionAnimated() {
             href={getWhatsAppUrl(WHATSAPP_MESSAGES.padrao)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-secondary text-lg py-4 px-8 justify-center"
+            className="btn-secondary !border-white !text-white hover:!bg-white hover:!text-preto text-lg py-4 px-8 justify-center"
           >
             Falar no WhatsApp
           </a>
