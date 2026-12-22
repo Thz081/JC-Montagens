@@ -635,6 +635,17 @@ export default function AgendamentoPage() {
           </div>
         )}
 
+        {etapa > 1 && etapa < 7 && (
+          <button
+            type="button"
+            onClick={() => setEtapa(etapa - 1)}
+            disabled={loading}
+            className="mb-4 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:underline disabled:opacity-50"
+          >
+            ← Voltar
+          </button>
+        )}
+
         {/* Conteúdo */}
         <div className="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg">
           {etapa === 1 && <Etapa1Servico onNext={handleEtapa1} valor={formData.tipoServico} />}
