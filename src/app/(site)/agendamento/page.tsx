@@ -559,7 +559,7 @@ export default function AgendamentoPage() {
   const [numeroAgendamento, setNumeroAgendamento] = useState('')
   const [formData, setFormData] = useState<any>({
     tipoServico: '',
-    movelId: null,
+    movelId: undefined,
     descricaoCustomizada: '',
     dataServico: '',
     horaInicio: '',
@@ -581,7 +581,7 @@ export default function AgendamentoPage() {
     if (['conserto', 'regulagem', 'instalacao', 'fixacao_tv'].includes(formData.tipoServico)) {
       setFormData({ ...formData, descricaoCustomizada: valor })
     } else {
-      setFormData({ ...formData, movelId: valor })
+      setFormData({ ...formData, movelId: valor ?? undefined })
     }
     if (advance) setEtapa(3)
   }
