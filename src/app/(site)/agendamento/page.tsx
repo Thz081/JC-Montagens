@@ -6,6 +6,7 @@ import { ChevronRight, Calendar, Clock, User, CheckCircle2, AlertCircle } from '
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { agendamentoCompleteSchema, type AgendamentoCompleteInput } from '@/lib/validations/agendamento-form'
+import { formatarTelefone } from '@/lib/utils'
 
 // Componentes de etapa
 const Etapa1Servico = ({ onNext, valor }: any) => {
@@ -317,28 +318,12 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
   const {
     register,
     formState: { errors },
-    watch,
+    setValue,
     handleSubmit,
   } = useForm({
     resolver: zodResolver(agendamentoCompleteSchema),
     defaultValues: valor,
   })
-
-  const telefone = watch('clienteTelefone')
-
-  // Máscara de telefone
-  const handleTelefoneChange = (e: any) => {
-    let value = e.target.value.replace(/\D/g, '')
-    if (value.length > 11) value = value.slice(0, 11)
-
-    if (value.length <= 2) {
-      e.target.value = value ? `(${value}` : ''
-    } else if (value.length <= 7) {
-      e.target.value = `(${value.slice(0, 2)}) ${value.slice(2)}`
-    } else {
-      e.target.value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`
-    }
-  }
 
   return (
     <motion.div
@@ -365,10 +350,11 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
         <div>
           <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Telefone *</label>
           <input
-            {...register('clienteTelefone')}
+            {...register('clienteTelefone', {
+              onChange: (e) => setValue('clienteTelefone', formatarTelefone(e.target.value)),
+            })}
             type="tel"
             placeholder="(81) 99999-9999"
-            onChange={handleTelefoneChange}
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           />
           {errors.clienteTelefone && <p className="text-red-600 text-sm mt-1">{String(errors.clienteTelefone.message)}</p>}

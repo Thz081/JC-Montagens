@@ -55,3 +55,16 @@ export function timeToMinutes(time: string): number {
   const [hours, mins] = time.split(':').map(Number)
   return hours * 60 + mins
 }
+
+/** Formata celular ou telefone fixo enquanto a pessoa digita. */
+export function formatarTelefone(valor: string): string {
+  const numeros = valor.replace(/\D/g, '').slice(0, 11)
+  if (numeros.length === 0) return ''
+  if (numeros.length <= 2) return `(${numeros}`
+
+  const ddd = numeros.slice(0, 2)
+  const resto = numeros.slice(2)
+  const corte = numeros.length === 11 ? 5 : 4
+  if (resto.length <= corte) return `(${ddd}) ${resto}`
+  return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`
+}
