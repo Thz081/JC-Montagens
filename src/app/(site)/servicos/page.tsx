@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Hammer, PackageOpen, Wrench, Settings, Blinds, Tv } from 'lucide-react'
 import { getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/lib/constants'
+import PageHero from '@/components/layout/PageHero'
 
 export const metadata: Metadata = {
   title: 'Serviços de Montagem de Móveis',
@@ -74,18 +75,11 @@ const servicos = [
 export default function ServicosPage() {
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="bg-preto py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» O que fazemos</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
-            Nossos Serviços
-          </h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Soluções completas para montagem, desmontagem e conserto de móveis em Pernambuco.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        etiqueta="O que fazemos"
+        titulo="Nossos Serviços"
+        descricao="Soluções completas para montagem, desmontagem e conserto de móveis em Pernambuco."
+      />
 
       {/* Services list */}
       <section className="py-16 bg-white dark:bg-gray-900">
