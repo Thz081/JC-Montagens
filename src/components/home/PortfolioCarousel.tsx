@@ -42,7 +42,7 @@ export default function PortfolioCarousel() {
         {/* Header */}
         <div className="text-center mb-12">
           <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Resultados reais</p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-preto mb-4">Nossos trabalhos</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-preto dark:text-white mb-4">Nossos trabalhos</h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg">Veja alguns dos projetos que realizamos para nossos clientes.</p>
         </div>
 
@@ -53,7 +53,7 @@ export default function PortfolioCarousel() {
               key={item.id}
               onClick={() => openLightbox(index)}
               aria-label={`Ampliar ${item.titulo}, ${item.cidade}`}
-              className="relative aspect-square overflow-hidden rounded-lg group cursor-pointer bg-gray-200"
+              className="relative aspect-square overflow-hidden rounded-lg group cursor-pointer bg-gray-200 dark:bg-gray-700"
             >
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex items-end p-3">
                 <div className="text-left">
@@ -62,7 +62,7 @@ export default function PortfolioCarousel() {
                 </div>
               </div>
               {/* Placeholder colored div */}
-              <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+              <div className="w-full h-full bg-gradient-to-br from-gray-200 dark:from-gray-700 to-gray-300 dark:to-gray-800 flex items-center justify-center">
                 <span className="text-gray-400 text-sm font-medium">{item.categoria}</span>
               </div>
             </button>
@@ -102,11 +102,11 @@ export default function PortfolioCarousel() {
             <ChevronLeft className="w-10 h-10" />
           </button>
           <div
-            className="max-w-3xl w-full bg-gray-200 aspect-video rounded-lg flex items-center justify-center"
+            className="max-w-3xl w-full bg-gray-200 dark:bg-gray-700 aspect-video rounded-lg flex items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="text-center">
-              <p className="text-gray-500 dark:text-gray-500 font-medium">{placeholderItems[lightboxIndex].titulo}</p>
+              <p className="text-gray-500 dark:text-gray-400 font-medium">{placeholderItems[lightboxIndex].titulo}</p>
               <p className="text-gray-400 text-sm">{placeholderItems[lightboxIndex].cidade}</p>
             </div>
           </div>
