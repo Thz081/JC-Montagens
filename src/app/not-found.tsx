@@ -28,7 +28,7 @@ export default function NotFound() {
             href={getWhatsAppUrl(WHATSAPP_MESSAGES.padrao)}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-green-500 hover:bg-green-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 justify-center"
+            className="bg-green-700  hover:bg-green-800 text-white font-semibold px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 justify-center"
           >
             Falar no WhatsApp
           </a>

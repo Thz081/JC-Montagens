@@ -548,7 +548,7 @@ const TelaSuccesso = ({ numeroAgendamento, dados }: any) => {
           href={getWhatsAppUrl(`Olá! Acabei de fazer o agendamento ${numeroAgendamento} pelo site.`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600"
+          className="flex-1 bg-green-700 text-white py-3 rounded-lg font-semibold hover:bg-green-800"
         >
           💬 Avisar pelo WhatsApp
         </a>
