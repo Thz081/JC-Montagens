@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Calendar, User } from 'lucide-react'
+import PageHero from '@/components/layout/PageHero'
 
 export const metadata: Metadata = {
   title: 'Blog — Dicas de Montagem de Móveis',
@@ -40,14 +41,11 @@ const posts = [
 export default function BlogPage() {
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="bg-preto py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Dicas e informações</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Blog</h1>
-          <p className="text-gray-400 text-lg">Dicas sobre montagem de móveis e organização da casa.</p>
-        </div>
-      </section>
+      <PageHero
+        etiqueta="Dicas e informações"
+        titulo="Blog"
+        descricao="Dicas sobre montagem de móveis e organização da casa."
+      />
 
       {/* Posts */}
       <section className="py-16 bg-gray-50 dark:bg-gray-800">
