@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
+import { eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
+import { exigirAdmin } from '@/lib/api-auth'
 import { blogPosts } from '@/lib/db/schema'
 
 const blogPostSchema = z.object({
@@ -16,6 +18,9 @@ const blogPostSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
+    const negado = await exigirAdmin()
+    if (negado) return negado
+
     const body = await req.json()
     const data = blogPostSchema.parse(body)
 
@@ -49,7 +54,7 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
-    const results = await db.select().from(blogPosts)
+    const results = await db.select().from(blogPosts).where(eq(blogPosts.publicado, true))
     return NextResponse.json({ data: results })
   } catch (error) {
     return NextResponse.json({ error: 'Erro interno' }, { status: 500 })
