@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { agendamentos, bloqueiosAgenda } from '@/lib/db/schema'
-import { and, eq, gte, lte, sql } from 'drizzle-orm'
+import { and, eq, ne } from 'drizzle-orm'
 import { HORARIOS } from '@/lib/constants'
 import { gerarHorarios, horaParaMinutos, minutosParaHora } from '@/lib/agenda'
 
@@ -39,7 +39,10 @@ export async function GET(req: NextRequest) {
     const agendamentosDodia = await db
       .select()
       .from(agendamentos)
-      .where(eq(agendamentos.dataServico, dateOnly as any))
+      .where(and(
+        eq(agendamentos.dataServico, dateOnly as any),
+        ne(agendamentos.status, 'cancelado')
+      ))
 
     // Buscar bloqueios do dia
     const bloqueiosDodia = await db

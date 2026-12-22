@@ -4,7 +4,7 @@ import { db } from '@/lib/db'
 import { agendamentos, bloqueiosAgenda, moveis } from '@/lib/db/schema'
 import { horaParaMinutos, minutosParaHora } from '@/lib/agenda'
 import { checkRateLimit, getClientIP } from '@/lib/rateLimit'
-import { and, eq, gte, lte, sql } from 'drizzle-orm'
+import { and, eq, ne, sql } from 'drizzle-orm'
 import { exigirAdmin } from '@/lib/api-auth'
 
 const agendamentoSchema = z.object({
@@ -91,7 +91,10 @@ export async function POST(req: NextRequest) {
     const agendamentosDodia = await db
       .select()
       .from(agendamentos)
-      .where(eq(agendamentos.dataServico, data.dataServico as any))
+      .where(and(
+        eq(agendamentos.dataServico, data.dataServico as any),
+        ne(agendamentos.status, 'cancelado')
+      ))
 
     if (agendamentosDodia.length >= 5) {
       return NextResponse.json(
