@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
+import { eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
+import { exigirAdmin } from '@/lib/api-auth'
 import { moveis } from '@/lib/db/schema'
 
 const movelSchema = z.object({
@@ -19,6 +21,9 @@ const movelSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
+    const negado = await exigirAdmin()
+    if (negado) return negado
+
     const body = await req.json()
     const data = movelSchema.parse(body)
 
@@ -54,7 +59,7 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
-    const results = await db.select().from(moveis)
+    const results = await db.select().from(moveis).where(eq(moveis.ativo, true))
     return NextResponse.json({ data: results })
   } catch (error) {
     return NextResponse.json({ error: 'Erro interno' }, { status: 500 })
