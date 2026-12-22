@@ -64,7 +64,7 @@ export default function ContatoPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Form */}
             <div>
-              <h2 className="text-2xl font-bold text-preto mb-6">Envie uma mensagem</h2>
+              <h2 className="text-2xl font-bold text-preto dark:text-white mb-6">Envie uma mensagem</h2>
 
               {success ? (
                 <div role="status" className="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
@@ -81,7 +81,7 @@ export default function ContatoPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label htmlFor="contato-nome" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="contato-nome" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                       Nome <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -91,13 +91,13 @@ export default function ContatoPage() {
                       autoComplete="name"
                       value={form.nome}
                       onChange={(e) => setForm({ ...form, nome: e.target.value })}
-                      className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent"
+                      className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent dark:bg-gray-800 dark:text-white"
                       placeholder="Seu nome completo"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contato-telefone" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="contato-telefone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                       Telefone <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -107,13 +107,13 @@ export default function ContatoPage() {
                       autoComplete="tel"
                       value={form.telefone}
                       onChange={(e) => setForm({ ...form, telefone: e.target.value })}
-                      className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent"
+                      className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent dark:bg-gray-800 dark:text-white"
                       placeholder="(81) 99999-9999"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contato-email" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="contato-email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                       Email
                     </label>
                     <input
@@ -122,13 +122,13 @@ export default function ContatoPage() {
                       autoComplete="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent"
+                      className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent dark:bg-gray-800 dark:text-white"
                       placeholder="seu@email.com"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contato-mensagem" className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="contato-mensagem" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                       Mensagem
                     </label>
                     <textarea
@@ -136,7 +136,7 @@ export default function ContatoPage() {
                       id="contato-mensagem"
                       value={form.mensagem}
                       onChange={(e) => setForm({ ...form, mensagem: e.target.value })}
-                      className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent resize-none"
+                      className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent resize-none dark:bg-gray-800 dark:text-white"
                       placeholder="Descreva o serviço que precisa..."
                     />
                   </div>
@@ -164,7 +164,7 @@ export default function ContatoPage() {
                     )}
                   </button>
 
-                  <p className="text-xs text-gray-500 dark:text-gray-500 text-center">
+                  <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
                     Ou fale diretamente pelo{' '}
                     <a
                       href={getWhatsAppUrl(WHATSAPP_MESSAGES.padrao)}
@@ -181,46 +181,46 @@ export default function ContatoPage() {
 
             {/* Contact Info */}
             <div>
-              <h2 className="text-2xl font-bold text-preto mb-6">Informações de contato</h2>
+              <h2 className="text-2xl font-bold text-preto dark:text-white mb-6">Informações de contato</h2>
 
               <div className="space-y-4 mb-8">
-                <a href={`tel:${EMPRESA.telefone1.replace(/\D/g, '')}`} className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-amarelo-claro transition-colors">
+                <a href={`tel:${EMPRESA.telefone1.replace(/\D/g, '')}`} className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-amarelo-claro dark:hover:bg-gray-700 transition-colors">
                   <div className="w-10 h-10 bg-amarelo rounded-lg flex items-center justify-center flex-shrink-0">
                     <Phone className="w-5 h-5 text-preto" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 dark:text-gray-500">Telefone 1</p>
-                    <p className="font-semibold text-preto">{EMPRESA.telefone1}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Telefone 1</p>
+                    <p className="font-semibold text-preto dark:text-white">{EMPRESA.telefone1}</p>
                   </div>
                 </a>
 
-                <a href={`tel:${EMPRESA.telefone2.replace(/\D/g, '')}`} className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-amarelo-claro transition-colors">
+                <a href={`tel:${EMPRESA.telefone2.replace(/\D/g, '')}`} className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-amarelo-claro dark:hover:bg-gray-700 transition-colors">
                   <div className="w-10 h-10 bg-amarelo rounded-lg flex items-center justify-center flex-shrink-0">
                     <Phone className="w-5 h-5 text-preto" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 dark:text-gray-500">Telefone 2</p>
-                    <p className="font-semibold text-preto">{EMPRESA.telefone2}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Telefone 2</p>
+                    <p className="font-semibold text-preto dark:text-white">{EMPRESA.telefone2}</p>
                   </div>
                 </a>
 
-                <a href={`mailto:${EMPRESA.email}`} className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-amarelo-claro transition-colors">
+                <a href={`mailto:${EMPRESA.email}`} className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-amarelo-claro dark:hover:bg-gray-700 transition-colors">
                   <div className="w-10 h-10 bg-amarelo rounded-lg flex items-center justify-center flex-shrink-0">
                     <Mail className="w-5 h-5 text-preto" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 dark:text-gray-500">Email</p>
-                    <p className="font-semibold text-preto">{EMPRESA.email}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Email</p>
+                    <p className="font-semibold text-preto dark:text-white">{EMPRESA.email}</p>
                   </div>
                 </a>
 
-                <a href={EMPRESA.instagramUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-amarelo-claro transition-colors">
+                <a href={EMPRESA.instagramUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-amarelo-claro dark:hover:bg-gray-700 transition-colors">
                   <div className="w-10 h-10 bg-amarelo rounded-lg flex items-center justify-center flex-shrink-0">
                     <Instagram className="w-5 h-5 text-preto" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 dark:text-gray-500">Instagram</p>
-                    <p className="font-semibold text-preto">{EMPRESA.instagram}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Instagram</p>
+                    <p className="font-semibold text-preto dark:text-white">{EMPRESA.instagram}</p>
                   </div>
                 </a>
               </div>
