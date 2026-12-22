@@ -13,10 +13,13 @@ async function main() {
   const db = drizzle(pool)
 
   console.log('Running migrations...')
-  await migrate(db, { migrationsFolder: './drizzle' })
+  await migrate(db, { migrationsFolder: './drizzle/migrations' })
   console.log('Migrations complete!')
 
   await pool.end()
 }
 
-main().catch(console.error)
+main().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})
