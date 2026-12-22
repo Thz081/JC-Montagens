@@ -253,7 +253,7 @@ export default function ServicoPage({ params }: Props) {
                   Pedir orçamento via WhatsApp
                 </a>
 
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-3 text-center">
+                <p className="text-xs text-gray-700 dark:text-gray-300 mt-3 text-center">
                   Orçamento gratuito e sem compromisso
                 </p>
               </div>

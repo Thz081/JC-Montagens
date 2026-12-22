@@ -56,7 +56,7 @@ export default function PoliticaPrivacidadePage() {
             </p>
           </section>
 
-          <p className="text-gray-400 text-sm">Última atualização: março de 2026</p>
+          <p className="text-gray-600 dark:text-gray-400 text-sm">Última atualização: março de 2026</p>
         </div>
       </div>
     </div>
