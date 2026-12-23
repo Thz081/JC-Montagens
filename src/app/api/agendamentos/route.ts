@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { db } from '@/lib/db'
-import { agendamentos, bloqueiosAgenda, moveis } from '@/lib/db/schema'
-import { horaParaMinutos, minutosParaHora } from '@/lib/agenda'
+import { agendamentos } from '@/lib/db/schema'
+import { dataAgendaValida, erroAgenda, horarioDoDia, horaParaMinutos, minutosParaHora } from '@/lib/agenda'
+import { consultarAgenda, travarDia } from '@/lib/agenda-db'
+import { AGENDAMENTO } from '@/lib/constants'
 import { checkRateLimit, getClientIP } from '@/lib/rateLimit'
-import { and, eq, ne } from 'drizzle-orm'
 import { exigirAdmin } from '@/lib/api-auth'
 
 const agendamentoSchema = z.object({
@@ -30,7 +31,7 @@ const agendamentoSchema = z.object({
   ] as const),
   movelId: z.number().int().optional(),
   descricaoCustomizada: z.string().max(500).optional(),
-  dataServico: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato: YYYY-MM-DD'),
+  dataServico: z.string().refine(dataAgendaValida, 'Data inválida'),
   horaInicio: z.string().regex(/^\d{2}:\d{2}$/, 'Formato: HH:MM'),
   duracaoMin: z.number().int().positive().default(60),
   observacoes: z.string().max(500).optional(),
@@ -61,104 +62,49 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Validação 2: Verificar bloqueios
-    const bloqueios = await db
-      .select()
-      .from(bloqueiosAgenda)
-      .where(eq(bloqueiosAgenda.data, data.dataServico as any))
+    // A verificação e a inserção precisam compartilhar a trava de dia.
+    const reserva = await db.transaction(async tx => {
+      await travarDia(tx, data.dataServico)
+      const dia = await consultarAgenda(tx, data.dataServico)
+      const erro = erroAgenda(horarioDoDia(data.dataServico), data.horaInicio, data.duracaoMin, dia)
+      if (erro) return { erro } as const
 
-    const diaBloqueadoInteiro = bloqueios.some((b) => b.diaInteiro)
-    if (diaBloqueadoInteiro) {
-      return NextResponse.json(
-        { error: 'Este dia está indisponível' },
-        { status: 400 }
+      const horaFim = minutosParaHora(
+        horaParaMinutos(data.horaInicio) + data.duracaoMin + AGENDAMENTO.intervaloEntreServicosMin
       )
+
+      const resultado = await tx.insert(agendamentos).values({
+        clienteNome: data.clienteNome,
+        clienteTelefone: data.clienteTelefone,
+        clienteEmail: data.clienteEmail || null,
+        clienteCidade: data.clienteCidade,
+        clienteEndereco: [data.clienteEndereco, data.clienteComplemento].filter(Boolean).join(' - '),
+        tipoServico: data.tipoServico,
+        movelId: data.movelId || null,
+        descricaoCustomizada: data.descricaoCustomizada || null,
+        dataServico: data.dataServico,
+        horaInicio: data.horaInicio,
+        horaFim: horaFim,
+        duracaoMin: data.duracaoMin,
+        observacoes: data.observacoes || null,
+        status: 'pendente',
+        origem: 'site',
+      }).returning()
+      return { agendamento: resultado[0] } as const
+    }, { isolationLevel: 'read committed' })
+
+    if ('erro' in reserva) {
+      return NextResponse.json({ error: reserva.erro }, { status: 400 })
     }
-
-    // Validação 3: Verificar capacidade máxima (5 agendamentos por dia)
-    const agendamentosDodia = await db
-      .select()
-      .from(agendamentos)
-      .where(and(
-        eq(agendamentos.dataServico, data.dataServico as any),
-        ne(agendamentos.status, 'cancelado')
-      ))
-
-    if (agendamentosDodia.length >= 5) {
-      return NextResponse.json(
-        { error: 'Dia lotado. Escolha outra data.' },
-        { status: 400 }
-      )
-    }
-
-    // Validação 4: Verificar conflito de horário
-    const horaInicioMin = horaParaMinutos(data.horaInicio)
-    const horaFimMin = horaInicioMin + data.duracaoMin + 30 // +30min de intervalo
-
-    let temConflito = false
-    for (const ag of agendamentosDodia) {
-      const agInicioMin = horaParaMinutos(ag.horaInicio)
-      const agFimMin = agInicioMin + ag.duracaoMin
-
-      // Verificar sobreposição
-      if (horaInicioMin < agFimMin && horaFimMin > agInicioMin) {
-        temConflito = true
-        break
-      }
-    }
-
-    if (temConflito) {
-      return NextResponse.json(
-        { error: 'Horário indisponível. Escolha outro.' },
-        { status: 400 }
-      )
-    }
-
-    // Validação 5: Verificar bloqueios parciais
-    for (const bloqueio of bloqueios) {
-      if (!bloqueio.diaInteiro && bloqueio.horaInicio && bloqueio.horaFim) {
-        const bloqInicioMin = horaParaMinutos(bloqueio.horaInicio)
-        const bloqFimMin = horaParaMinutos(bloqueio.horaFim)
-
-        if (horaInicioMin < bloqFimMin && horaFimMin > bloqInicioMin) {
-          return NextResponse.json(
-            { error: 'Horário indisponível neste período' },
-            { status: 400 }
-          )
-        }
-      }
-    }
-
-    // Calcular horaFim
-    const horaFim = minutosParaHora(horaFimMin)
-
-    // Criar agendamento
-    const resultado = await db.insert(agendamentos).values({
-      clienteNome: data.clienteNome,
-      clienteTelefone: data.clienteTelefone,
-      clienteEmail: data.clienteEmail || null,
-      clienteCidade: data.clienteCidade,
-      clienteEndereco: [data.clienteEndereco, data.clienteComplemento].filter(Boolean).join(' - '),
-      tipoServico: data.tipoServico,
-      movelId: data.movelId || null,
-      descricaoCustomizada: data.descricaoCustomizada || null,
-      dataServico: data.dataServico as any,
-      horaInicio: data.horaInicio as any,
-      horaFim: horaFim as any,
-      duracaoMin: data.duracaoMin,
-      observacoes: data.observacoes || null,
-      status: 'pendente',
-      origem: 'site',
-    }).returning()
 
     // O número sai do registro salvo, para dois pedidos simultâneos não repetirem
-    const numeroAgendamento = `#${String(resultado[0].id).padStart(4, '0')}`
+    const numeroAgendamento = `#${String(reserva.agendamento.id).padStart(4, '0')}`
 
     return NextResponse.json({
       success: true,
       message: 'Agendamento realizado com sucesso!',
       numeroAgendamento,
-      agendamento: resultado[0]
+      agendamento: reserva.agendamento
     })
   } catch (error) {
     if (error instanceof z.ZodError) {
