@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/db'
-import { agendamentos } from '@/lib/db/schema'
-import { eq } from 'drizzle-orm'
+import { atualizarAgendamento, excluirAgendamento } from '@/lib/agenda-db'
 import { z } from 'zod'
 import { exigirAdmin, lerId } from '@/lib/api-auth'
 
@@ -25,17 +23,15 @@ export async function PATCH(
       return NextResponse.json({ error: 'Status inválido' }, { status: 400 })
     }
 
-    const resultado = await db
-      .update(agendamentos)
-      .set({ ...body.data, atualizadoEm: new Date() })
-      .where(eq(agendamentos.id, id))
-      .returning()
-
-    if (!resultado[0]) {
+    const resultado = await atualizarAgendamento(id, body.data)
+    if (resultado.tipo === 'nao-encontrado') {
       return NextResponse.json({ error: 'Agendamento não encontrado' }, { status: 404 })
     }
+    if (resultado.tipo === 'indisponivel') {
+      return NextResponse.json({ error: resultado.erro }, { status: 409 })
+    }
 
-    return NextResponse.json({ data: resultado[0] })
+    return NextResponse.json({ data: resultado.atualizado })
   } catch (error) {
     console.error('Erro ao atualizar agendamento:', error)
     return NextResponse.json({ error: 'Erro interno' }, { status: 500 })
@@ -53,7 +49,7 @@ export async function DELETE(
     const id = lerId(params.id)
     if (!id) return NextResponse.json({ error: 'Agendamento inválido' }, { status: 400 })
 
-    await db.delete(agendamentos).where(eq(agendamentos.id, id))
+    await excluirAgendamento(id)
 
     return NextResponse.json({ success: true })
   } catch (error) {

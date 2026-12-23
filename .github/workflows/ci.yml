@@ -80,6 +80,7 @@ jobs:
             sleep 1
           done
           npm run test:api
+          node scripts/verificar-agenda.mjs
       - name: Mostrar o log do servidor
         if: failure()
         run: cat servidor.log
