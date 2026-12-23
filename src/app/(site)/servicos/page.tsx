@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Hammer, PackageOpen, Wrench, Settings, Blinds, Tv } from 'lucide-react'
 import { getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/lib/constants'
+import PageHero from '@/components/layout/PageHero'
 
 export const metadata: Metadata = {
   title: 'Serviços de Montagem de Móveis',
@@ -74,18 +75,11 @@ const servicos = [
 export default function ServicosPage() {
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="bg-preto py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» O que fazemos</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
-            Nossos Serviços
-          </h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Soluções completas para montagem, desmontagem e conserto de móveis em Pernambuco.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        etiqueta="O que fazemos"
+        titulo="Nossos Serviços"
+        descricao="Soluções completas para montagem, desmontagem e conserto de móveis em Pernambuco."
+      />
 
       {/* Services list */}
       <section className="py-16 bg-white dark:bg-gray-900">
@@ -94,24 +88,24 @@ export default function ServicosPage() {
             {servicos.map((servico) => {
               const Icon = servico.icon
               return (
-                <div key={servico.slug} className="card-service">
+                <div key={servico.slug} className="card-service h-full">
                   <div className="flex items-start gap-4">
                     <div className="w-14 h-14 bg-amarelo/10 rounded-xl flex items-center justify-center flex-shrink-0">
                       <Icon className="w-7 h-7 text-amarelo" />
                     </div>
                     <div className="flex-1">
-                      <h2 className="font-bold text-preto text-xl mb-2">{servico.nome}</h2>
+                      <h2 className="font-bold text-preto dark:text-white text-xl mb-2">{servico.nome}</h2>
                       <p className="text-gray-600 dark:text-gray-400 mb-3 leading-relaxed">{servico.descricaoLonga}</p>
                       <div className="flex flex-wrap gap-3 items-center justify-between">
-                        <div className="flex gap-4 text-sm text-gray-500 dark:text-gray-500">
+                        <div className="flex gap-4 text-sm text-gray-500 dark:text-gray-400">
                           <span>⏱ {servico.tempoEstimado}</span>
-                          <span className="font-semibold text-preto">
+                          <span className="font-semibold text-preto dark:text-white">
                             A partir de R${servico.precoDe.toFixed(2).replace('.', ',')}
                           </span>
                         </div>
                         <div className="flex gap-2">
                           <a
-                            href={getWhatsAppUrl(WHATSAPP_MESSAGES.padrao)}
+                            href={getWhatsAppUrl(WHATSAPP_MESSAGES.porServico[servico.slug] ?? WHATSAPP_MESSAGES.padrao)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-primary text-sm py-2 px-4"

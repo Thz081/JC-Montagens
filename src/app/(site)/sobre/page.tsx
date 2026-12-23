@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { MapPin, Phone, Star } from 'lucide-react'
 import { EMPRESA, getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/lib/constants'
+import PageHero from '@/components/layout/PageHero'
 
 export const metadata: Metadata = {
   title: 'Sobre a JC Montagem',
@@ -10,23 +11,18 @@ export const metadata: Metadata = {
 export default function SobrePage() {
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="bg-preto py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Nossa história</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Sobre a JC Montagem</h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Mais de 5 anos servindo Pernambuco com qualidade, pontualidade e compromisso.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        etiqueta="Nossa história"
+        titulo="Sobre a JC Montagem"
+        descricao="Mais de 5 anos servindo Pernambuco com qualidade, pontualidade e compromisso."
+      />
 
       {/* Story */}
       <section className="py-16 bg-white dark:bg-gray-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-extrabold text-preto mb-6">Nossa história</h2>
+              <h2 className="text-3xl font-extrabold text-preto dark:text-white mb-6">Nossa história</h2>
               <div className="space-y-4 text-gray-600 dark:text-gray-400 leading-relaxed">
                 <p>
                   A JC Montagem nasceu da paixão pela marcenaria e do desejo de oferecer um serviço de montagem de móveis verdadeiramente profissional em Pernambuco.
@@ -48,8 +44,8 @@ export default function SobrePage() {
                 { valor: '500+', label: 'Clientes atendidos' },
                 { valor: '3', label: 'Cidades atendidas' },
               ].map((stat, i) => (
-                <div key={i} className="bg-amarelo-claro border border-amarelo/30 rounded-xl p-6 text-center">
-                  <p className="text-4xl font-extrabold text-preto">{stat.valor}</p>
+                <div key={i} className="bg-amarelo-claro dark:bg-amarelo/10 border border-amarelo/30 rounded-xl p-6 text-center">
+                  <p className="text-4xl font-extrabold text-preto dark:text-white">{stat.valor}</p>
                   <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">{stat.label}</p>
                 </div>
               ))}
@@ -77,7 +73,7 @@ export default function SobrePage() {
               },
             ].map((item, i) => (
               <div key={i} className="bg-white dark:bg-gray-900 rounded-xl p-8 border-l-4 border-l-amarelo shadow-sm">
-                <h3 className="text-xl font-bold text-preto mb-4">{item.titulo}</h3>
+                <h3 className="text-xl font-bold text-preto dark:text-white mb-4">{item.titulo}</h3>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{item.texto}</p>
               </div>
             ))}
@@ -89,7 +85,7 @@ export default function SobrePage() {
       <section className="py-16 bg-white dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-extrabold text-preto mb-4">Cidades atendidas</h2>
+            <h2 className="text-3xl font-extrabold text-preto dark:text-white mb-4">Cidades atendidas</h2>
             <p className="text-gray-600 dark:text-gray-400">Atendemos toda a região metropolitana do Recife.</p>
           </div>
 
@@ -97,7 +93,7 @@ export default function SobrePage() {
             {EMPRESA.cidades.map((cidade) => (
               <div key={cidade} className="flex items-center gap-3 bg-gray-50 dark:bg-gray-800 rounded-xl p-5">
                 <MapPin className="w-6 h-6 text-amarelo flex-shrink-0" />
-                <span className="font-semibold text-preto">{cidade}</span>
+                <span className="font-semibold text-preto dark:text-white">{cidade}</span>
               </div>
             ))}
           </div>

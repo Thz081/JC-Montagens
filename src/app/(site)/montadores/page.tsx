@@ -121,15 +121,15 @@ export default async function MontadoresPage() {
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mb-8">
             <div>
-              <div className="text-4xl font-bold text-amarelo mb-2">107</div>
+              <div className="text-4xl font-bold text-amarelo-escuro dark:text-amarelo mb-2">107</div>
               <p className="text-gray-600 dark:text-gray-400">Avaliações 5⭐</p>
             </div>
             <div>
-              <div className="text-4xl font-bold text-amarelo mb-2">15+</div>
+              <div className="text-4xl font-bold text-amarelo-escuro dark:text-amarelo mb-2">15+</div>
               <p className="text-gray-600 dark:text-gray-400">Anos de Experiência</p>
             </div>
             <div>
-              <div className="text-4xl font-bold text-amarelo mb-2">3</div>
+              <div className="text-4xl font-bold text-amarelo-escuro dark:text-amarelo mb-2">3</div>
               <p className="text-gray-600 dark:text-gray-400">Cidades Atendidas</p>
             </div>
           </div>
@@ -173,7 +173,7 @@ export default async function MontadoresPage() {
                   {/* Conteúdo */}
                   <div className="p-8">
                     <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">{montador.nome}</h3>
-                    <p className="text-amarelo font-semibold mb-4">{montador.papel}</p>
+                    <p className="text-amarelo-escuro dark:text-amarelo font-semibold mb-4">{montador.papel}</p>
 
                     <p className="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">{montador.bio}</p>
 

@@ -22,6 +22,7 @@ const rotas: [string, string, () => Promise<object>][] = [
   ['GET', 'contato', () => import('@/app/api/contato/route')],
   ['POST', 'moveis', () => import('@/app/api/moveis/route')],
   ['POST', 'portfolio', () => import('@/app/api/portfolio/route')],
+  ['DELETE', 'admin/portfolio/1', () => import('@/app/api/admin/portfolio/[id]/route')],
   ['POST', 'blog', () => import('@/app/api/blog/route')],
 ]
 

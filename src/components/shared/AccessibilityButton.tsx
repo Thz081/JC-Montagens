@@ -73,12 +73,12 @@ export function AccessibilityButton() {
 
       {/* Painel de acessibilidade */}
       {isOpen && (
-        <div className="fixed bottom-24 left-6 z-40 bg-white rounded-lg shadow-xl border border-gray-200 p-4 w-64">
+        <div className="fixed bottom-24 left-6 z-40 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-4 w-64">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="font-semibold text-gray-900">Acessibilidade</h3>
+            <h3 className="font-semibold text-gray-900 dark:text-white">Acessibilidade</h3>
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1 hover:bg-gray-100 rounded"
+              className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
               aria-label="Fechar menu"
             >
               <X className="w-4 h-4" />
@@ -88,7 +88,7 @@ export function AccessibilityButton() {
           <div className="space-y-4">
             {/* Tamanho da fonte */}
             <div>
-              <p id="tamanho-fonte" className="block text-sm font-semibold text-gray-900 mb-2">
+              <p id="tamanho-fonte" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
                 Tamanho da Fonte
               </p>
               <div role="group" aria-labelledby="tamanho-fonte" className="flex gap-2">
@@ -99,7 +99,7 @@ export function AccessibilityButton() {
                   className={`px-3 py-1 rounded text-sm ${
                     fontSize === 'small'
                       ? 'bg-amarelo text-black'
-                      : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
+                      : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
                   }`}
                 >
                   A-
@@ -111,7 +111,7 @@ export function AccessibilityButton() {
                   className={`px-3 py-1 rounded text-sm ${
                     fontSize === 'normal'
                       ? 'bg-amarelo text-black'
-                      : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
+                      : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
                   }`}
                 >
                   A
@@ -123,7 +123,7 @@ export function AccessibilityButton() {
                   className={`px-3 py-1 rounded text-sm ${
                     fontSize === 'large'
                       ? 'bg-amarelo text-black'
-                      : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
+                      : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
                   }`}
                 >
                   A+
@@ -140,20 +140,20 @@ export function AccessibilityButton() {
                   onChange={(e) => handleContrast(e.target.checked)}
                   className="w-4 h-4 rounded"
                 />
-                <span className="text-sm font-semibold text-gray-900">Alto Contraste</span>
+                <span className="text-sm font-semibold text-gray-900 dark:text-white">Alto Contraste</span>
               </label>
             </div>
 
             {/* Resetar */}
             <button
               onClick={handleReset}
-              className="w-full px-3 py-2 bg-gray-100 text-gray-900 rounded text-sm font-semibold hover:bg-gray-200"
+              className="w-full px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded text-sm font-semibold hover:bg-gray-200 dark:hover:bg-gray-700"
             >
               Resetar
             </button>
           </div>
 
-          <p className="text-xs text-gray-500 mt-4">
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-4">
             Suas preferências são salvas automaticamente.
           </p>
         </div>

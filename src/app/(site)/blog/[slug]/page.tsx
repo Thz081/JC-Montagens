@@ -159,7 +159,7 @@ export default function BlogPostPage({ params }: Props) {
             <span className="flex items-center gap-1"><User className="w-4 h-4" /> {post.autorNome}</span>
             <span className="flex items-center gap-1">
               <Calendar className="w-4 h-4" />
-              {new Date(post.publicadoEm).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {new Date(post.publicadoEm).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
             </span>
           </div>
         </div>
@@ -170,16 +170,16 @@ export default function BlogPostPage({ params }: Props) {
           <div className="prose prose-gray max-w-none">
             {post.conteudo.split('\n\n').map((paragraph, i) => {
               if (paragraph.startsWith('**') && paragraph.endsWith('**')) {
-                return <h2 key={i} className="text-xl font-bold text-preto mt-6 mb-3">{paragraph.replace(/\*\*/g, '')}</h2>
+                return <h2 key={i} className="text-xl font-bold text-preto dark:text-white mt-6 mb-3">{paragraph.replace(/\*\*/g, '')}</h2>
               }
-              return <p key={i} className="text-gray-600 leading-relaxed mb-4">{paragraph}</p>
+              return <p key={i} className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{paragraph}</p>
             })}
           </div>
 
           {/* CTA */}
-          <div className="mt-10 bg-amarelo-claro border border-amarelo/30 rounded-xl p-6 text-center">
-            <h3 className="font-bold text-preto text-lg mb-2">Precisa de ajuda profissional?</h3>
-            <p className="text-gray-600 mb-4 text-sm">A JC Montagem atende em Jaboatão, Recife e Cabo de Santo Agostinho.</p>
+          <div className="mt-10 bg-amarelo-claro dark:bg-amarelo/10 border border-amarelo/30 rounded-xl p-6 text-center">
+            <h3 className="font-bold text-preto dark:text-white text-lg mb-2">Precisa de ajuda profissional?</h3>
+            <p className="text-gray-600 dark:text-gray-400 mb-4 text-sm">A JC Montagem atende em Jaboatão, Recife e Cabo de Santo Agostinho.</p>
             <a
               href={getWhatsAppUrl(WHATSAPP_MESSAGES.padrao)}
               target="_blank"

@@ -94,7 +94,7 @@ const Etapa2Produto = ({ tipoServico, onNext, valor }: any) => {
           value={valor}
           onChange={(e) => onNext(e.target.value)}
           placeholder="Ex: Guarda-roupa com gaveta travada, dobradiça solta..."
-          className="w-full p-4 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo min-h-32"
+          className="w-full p-4 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-amarelo min-h-32 dark:bg-gray-800 dark:text-white"
         />
 
         <button
@@ -124,7 +124,7 @@ const Etapa2Produto = ({ tipoServico, onNext, valor }: any) => {
         placeholder="Buscar móvel..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
+        className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-amarelo dark:bg-gray-800 dark:text-white"
       />
 
       {loading ? (
@@ -153,7 +153,7 @@ const Etapa2Produto = ({ tipoServico, onNext, valor }: any) => {
       <div className="border-t pt-4">
         <button
           onClick={() => onNext(null, true)}
-          className="w-full p-3 border-2 border-gray-300 rounded-lg font-semibold text-gray-900 dark:text-white hover:border-amarelo"
+          className="w-full p-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg font-semibold text-gray-900 dark:text-white hover:border-amarelo"
         >
           Meu móvel não está na lista
         </button>
@@ -209,7 +209,7 @@ const Etapa3Data = ({ onNext, valor }: any) => {
               aria-label="Mês anterior"
               disabled={mes.getFullYear() === hoje.getFullYear() && mes.getMonth() === hoje.getMonth()}
               onClick={() => setMes(new Date(mes.getFullYear(), mes.getMonth() - 1))}
-              className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100"
+              className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
             >
               ←
             </button>
@@ -217,7 +217,7 @@ const Etapa3Data = ({ onNext, valor }: any) => {
               type="button"
               aria-label="Próximo mês"
               onClick={() => setMes(new Date(mes.getFullYear(), mes.getMonth() + 1))}
-              className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100"
+              className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
             >
               →
             </button>
@@ -252,7 +252,7 @@ const Etapa3Data = ({ onNext, valor }: any) => {
                     ? 'bg-amarelo text-black'
                     : isPassado
                     ? 'text-gray-300 cursor-not-allowed'
-                    : 'border border-gray-300 hover:border-amarelo'
+                    : 'border border-gray-300 dark:border-gray-600 hover:border-amarelo'
                 } ${isDomingo && !isPassado ? 'ring-2 ring-yellow-300' : ''}`}
               >
                 {dia}
@@ -310,7 +310,7 @@ const Etapa4Horario = ({ data, onNext, valor }: any) => {
               className={`p-3 rounded-lg font-semibold transition-all ${
                 valor === horario
                   ? 'bg-amarelo text-black'
-                  : 'border-2 border-gray-300 text-gray-900 dark:text-white hover:border-amarelo'
+                  : 'border-2 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white hover:border-amarelo'
               }`}
             >
               {horario}
@@ -353,7 +353,7 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
             aria-invalid={!!errors.clienteNome}
             {...register('clienteNome')}
             type="text"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
+            className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-amarelo dark:bg-gray-800 dark:text-white"
           />
           {errors.clienteNome && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteNome.message)}</p>}
         </div>
@@ -369,7 +369,7 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
             })}
             type="tel"
             placeholder="(81) 99999-9999"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
+            className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-amarelo dark:bg-gray-800 dark:text-white"
           />
           {errors.clienteTelefone && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteTelefone.message)}</p>}
         </div>
@@ -382,7 +382,7 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
             aria-invalid={!!errors.clienteEmail}
             {...register('clienteEmail')}
             type="email"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
+            className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-amarelo dark:bg-gray-800 dark:text-white"
           />
           {errors.clienteEmail && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteEmail.message)}</p>}
         </div>
@@ -393,7 +393,7 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
             id="clienteCidade"
             aria-invalid={!!errors.clienteCidade}
             {...register('clienteCidade')}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
+            className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-amarelo dark:bg-gray-800 dark:text-white"
           >
             <option value="">Selecione...</option>
             <option value="jaboatao">Jaboatão dos Guararapes</option>
@@ -411,7 +411,7 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
             aria-invalid={!!errors.clienteEndereco}
             {...register('clienteEndereco')}
             type="text"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
+            className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-amarelo dark:bg-gray-800 dark:text-white"
           />
           {errors.clienteEndereco && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteEndereco.message)}</p>}
         </div>
@@ -423,7 +423,7 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
             {...register('clienteComplemento')}
             type="text"
             placeholder="Apto, bloco, etc..."
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
+            className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-amarelo dark:bg-gray-800 dark:text-white"
           />
         </div>
 
@@ -433,7 +433,7 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
             id="clienteObservacoes"
             {...register('clienteObservacoes')}
             placeholder="Algo que devemos saber?"
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo min-h-24"
+            className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-amarelo min-h-24 dark:bg-gray-800 dark:text-white"
           />
         </div>
 
@@ -548,13 +548,13 @@ const TelaSuccesso = ({ numeroAgendamento, dados }: any) => {
           href={getWhatsAppUrl(`Olá! Acabei de fazer o agendamento ${numeroAgendamento} pelo site.`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600"
+          className="flex-1 bg-green-700 text-white py-3 rounded-lg font-semibold hover:bg-green-800"
         >
           💬 Avisar pelo WhatsApp
         </a>
         <a
           href="/"
-          className="flex-1 bg-gray-200 text-gray-900 dark:text-white py-3 rounded-lg font-semibold hover:bg-gray-300"
+          className="flex-1 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white py-3 rounded-lg font-semibold hover:bg-gray-300"
         >
           ← Voltar ao início
         </a>
@@ -646,7 +646,7 @@ export default function AgendamentoPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-950 py-12 px-4">
       <div className="max-w-2xl mx-auto">
         {/* Stepper */}
         {etapa < 7 && (

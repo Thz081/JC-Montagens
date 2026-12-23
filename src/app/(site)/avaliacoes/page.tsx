@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ExternalLink, Send } from 'lucide-react'
 import StarRating from '@/components/shared/StarRating'
 import { EMPRESA } from '@/lib/constants'
+import PageHero from '@/components/layout/PageHero'
 import { getInitials } from '@/lib/utils'
 
 const avaliacoes = [
@@ -45,12 +46,7 @@ export default function AvaliacoesPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="bg-preto py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Clientes satisfeitos</p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Avaliações</h1>
-
+      <PageHero etiqueta="Clientes satisfeitos" titulo="Avaliações">
           <div className="inline-flex items-center gap-3 bg-white/10 border border-white/20 rounded-full px-6 py-3 mt-4">
             <div className="flex">
               {'★★★★★'.split('').map((s, i) => <span key={i} className="text-amarelo text-xl">{s}</span>)}
@@ -60,32 +56,31 @@ export default function AvaliacoesPage() {
               <p className="text-gray-400 text-sm">{EMPRESA.avaliacoesGoogle} avaliações</p>
             </div>
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       {/* Reviews */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-gray-50 dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Distribution */}
-          <div className="bg-white rounded-xl p-6 mb-8 shadow-sm">
+          <div className="bg-white dark:bg-gray-900 rounded-xl p-6 mb-8 shadow-sm">
             <div className="flex flex-col sm:flex-row items-center gap-8">
               <div className="text-center">
-                <p className="text-6xl font-extrabold text-preto">5,0</p>
+                <p className="text-6xl font-extrabold text-preto dark:text-white">5,0</p>
                 <StarRating rating={5} size="lg" />
-                <p className="text-gray-500 text-sm mt-1">{EMPRESA.avaliacoesGoogle} avaliações</p>
+                <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">{EMPRESA.avaliacoesGoogle} avaliações</p>
               </div>
               <div className="flex-1 w-full">
                 {[5, 4, 3, 2, 1].map((star) => (
                   <div key={star} className="flex items-center gap-2 mb-1">
-                    <span className="text-sm text-gray-600 w-4">{star}</span>
+                    <span className="text-sm text-gray-600 dark:text-gray-400 w-4">{star}</span>
                     <span className="text-amarelo text-sm">★</span>
-                    <div className="flex-1 bg-gray-200 rounded-full h-2">
+                    <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                       <div
                         className="bg-amarelo rounded-full h-2"
                         style={{ width: star === 5 ? '97%' : star === 4 ? '3%' : '0%' }}
                       />
                     </div>
-                    <span className="text-xs text-gray-500 w-8">{star === 5 ? '104' : star === 4 ? '3' : '0'}</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 w-8">{star === 5 ? '104' : star === 4 ? '3' : '0'}</span>
                   </div>
                 ))}
               </div>
@@ -94,18 +89,18 @@ export default function AvaliacoesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
             {avaliacoes.map((av) => (
-              <div key={av.id} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+              <div key={av.id} className="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 bg-amarelo rounded-full flex items-center justify-center flex-shrink-0">
                     <span className="text-preto font-bold text-sm">{getInitials(av.autorNome)}</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-preto text-sm">{av.autorNome}</p>
-                    <p className="text-gray-400 text-xs">{new Date(av.data).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
+                    <p className="font-semibold text-preto dark:text-white text-sm">{av.autorNome}</p>
+                    <p className="text-gray-500 dark:text-gray-400 text-xs">{new Date(av.data).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
                   </div>
                 </div>
                 <StarRating rating={av.nota} size="sm" />
-                <p className="text-gray-600 text-sm mt-3 leading-relaxed">&ldquo;{av.texto}&rdquo;</p>
+                <p className="text-gray-600 dark:text-gray-400 text-sm mt-3 leading-relaxed">&ldquo;{av.texto}&rdquo;</p>
               </div>
             ))}
           </div>
@@ -123,27 +118,27 @@ export default function AvaliacoesPage() {
 
           {/* Review form */}
           <div className="max-w-xl mx-auto">
-            <h2 className="text-2xl font-bold text-preto mb-6 text-center">Deixe sua avaliação</h2>
+            <h2 className="text-2xl font-bold text-preto dark:text-white mb-6 text-center">Deixe sua avaliação</h2>
             {success ? (
               <div className="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
                 <p className="text-green-700 font-medium">Obrigado! Sua avaliação foi enviada e será aprovada em breve.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="bg-white rounded-xl p-6 shadow-sm space-y-4">
+              <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-900 rounded-xl p-6 shadow-sm space-y-4">
                 <div>
-                  <label htmlFor="avaliacao-nome" className="block text-sm font-medium text-gray-700 mb-1">Seu nome</label>
+                  <label htmlFor="avaliacao-nome" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Seu nome</label>
                   <input
                     type="text"
                     required
                     id="avaliacao-nome"
                     value={form.nome}
                     onChange={(e) => setForm({ ...form, nome: e.target.value })}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo"
+                    className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo dark:bg-gray-800 dark:text-white"
                     placeholder="Nome completo"
                   />
                 </div>
                 <div>
-                  <p id="avaliacao-nota" className="block text-sm font-medium text-gray-700 mb-2">Nota</p>
+                  <p id="avaliacao-nota" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nota</p>
                   <div role="group" aria-labelledby="avaliacao-nota" className="flex gap-2">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <button
@@ -160,13 +155,13 @@ export default function AvaliacoesPage() {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="avaliacao-texto" className="block text-sm font-medium text-gray-700 mb-1">Comentário</label>
+                  <label htmlFor="avaliacao-texto" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Comentário</label>
                   <textarea
                     rows={3}
                     id="avaliacao-texto"
                     value={form.texto}
                     onChange={(e) => setForm({ ...form, texto: e.target.value })}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo resize-none"
+                    className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo resize-none dark:bg-gray-800 dark:text-white"
                     placeholder="Conte sua experiência..."
                   />
                 </div>

@@ -13,6 +13,8 @@ const config: Config = {
         amarelo: '#FFCC00',
         preto: '#1A1A1A',
         'amarelo-claro': '#FFF3CD',
+        // Versão legível do amarelo sobre fundos claros
+        'amarelo-escuro': '#7A5C00',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

@@ -36,8 +36,8 @@ export default function AvaliacoesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Clientes satisfeitos</p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-preto mb-4">
+          <p className="text-amarelo-escuro dark:text-amarelo font-bold text-sm uppercase tracking-wider mb-2">» Clientes satisfeitos</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-preto dark:text-white mb-4">
             O que nossos clientes dizem
           </h2>
 
@@ -45,8 +45,8 @@ export default function AvaliacoesSection() {
           <div className="inline-flex items-center gap-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-600 rounded-full px-6 py-3 shadow-sm">
             <StarRating rating={5} size="lg" />
             <div className="text-left">
-              <p className="font-bold text-preto text-lg leading-none">5,0 no Google</p>
-              <p className="text-gray-500 dark:text-gray-500 text-sm">{EMPRESA.avaliacoesGoogle} avaliações</p>
+              <p className="font-bold text-preto dark:text-white text-lg leading-none">5,0 no Google</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">{EMPRESA.avaliacoesGoogle} avaliações</p>
             </div>
           </div>
         </div>
@@ -66,11 +66,12 @@ export default function AvaliacoesSection() {
                   </span>
                 </div>
                 <div>
-                  <p className="font-semibold text-preto text-sm">{avaliacao.autorNome}</p>
-                  <p className="text-gray-400 text-xs">
+                  <p className="font-semibold text-preto dark:text-white text-sm">{avaliacao.autorNome}</p>
+                  <p className="text-gray-500 dark:text-gray-400 text-xs">
                     {new Date(avaliacao.data).toLocaleDateString('pt-BR', {
                       month: 'long',
                       year: 'numeric',
+                      timeZone: 'UTC',
                     })}
                   </p>
                 </div>
@@ -90,7 +91,7 @@ export default function AvaliacoesSection() {
                   <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                   <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
                 </svg>
-                <span className="text-gray-400 text-xs">Google</span>
+                <span className="text-gray-500 dark:text-gray-400 text-xs">Google</span>
               </div>
             </div>
           ))}

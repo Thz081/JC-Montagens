@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
+import { revalidatePath } from 'next/cache'
 import { eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { exigirAdmin } from '@/lib/api-auth'
@@ -12,8 +13,8 @@ const portfolioSchema = z.object({
   categoria: z.enum(['quarto', 'sala', 'cozinha', 'escritorio', 'banheiro', 'area_varanda', 'infantil', 'outro']).optional(),
   clienteCidade: z.string().max(100).optional(),
   descricao: z.string().max(1000).optional(),
-  fotoDestaque: z.string().optional(),
-  dataServico: z.string().optional(),
+  fotoDestaque: z.url({ protocol: /^https$/, error: 'Informe um endereço https da foto' }),
+  dataServico: z.iso.date('Data inválida').optional(),
   destaque: z.boolean().default(false),
 })
 
@@ -25,7 +26,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const data = portfolioSchema.parse(body)
 
-    const slug = data.slug || slugify(data.titulo)
+    const slug = data.slug || `${slugify(data.titulo)}-${Date.now().toString(36)}`
 
     await db.insert(portfolio).values({
       titulo: data.titulo,
@@ -33,12 +34,14 @@ export async function POST(req: NextRequest) {
       categoria: data.categoria || null,
       clienteCidade: data.clienteCidade || null,
       descricao: data.descricao || null,
-      fotoDestaque: data.fotoDestaque || null,
+      fotoDestaque: data.fotoDestaque,
       dataServico: data.dataServico || null,
       destaque: data.destaque,
       ativo: true,
     })
 
+    revalidatePath('/')
+    revalidatePath('/portfolio')
     return NextResponse.json({ success: true })
   } catch (error) {
     if (error instanceof z.ZodError) {

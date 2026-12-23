@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { PlayCircle, CheckCircle2, HelpCircle } from 'lucide-react'
+import { CheckCircle2, HelpCircle } from 'lucide-react'
 import WhatsAppButton from '@/components/shared/WhatsAppButton'
 import { WHATSAPP_MESSAGES } from '@/lib/constants'
 
@@ -71,7 +71,7 @@ const faqs = [
 
 export default function TutorialAgendamentoPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white dark:bg-gray-900">
       {/* Hero */}
       <section className="bg-gradient-to-b from-preto to-gray-900 text-white py-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
@@ -87,7 +87,7 @@ export default function TutorialAgendamentoPage() {
       {/* Passo a Passo */}
       <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-16 text-gray-900">Passo a Passo</h2>
+          <h2 className="text-3xl font-bold text-center mb-16 text-gray-900 dark:text-white">Passo a Passo</h2>
           <div className="space-y-6">
             {passos.map((passo, idx) => (
               <div key={idx} className="flex gap-6">
@@ -100,8 +100,8 @@ export default function TutorialAgendamentoPage() {
                   )}
                 </div>
                 <div className="pb-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{passo.titulo}</h3>
-                  <p className="text-gray-600">{passo.descricao}</p>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{passo.titulo}</h3>
+                  <p className="text-gray-600 dark:text-gray-400">{passo.descricao}</p>
                 </div>
               </div>
             ))}
@@ -109,33 +109,17 @@ export default function TutorialAgendamentoPage() {
         </div>
       </section>
 
-      {/* Vídeo Tutorial */}
-      <section className="py-20 px-4 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">Vídeo Tutorial</h2>
-          <div className="aspect-video bg-gray-200 rounded-xl overflow-hidden flex items-center justify-center">
-            <div className="text-center">
-              <PlayCircle className="w-20 h-20 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600 font-medium">Em breve: vídeo tutorial completo</p>
-              <p className="text-gray-500 text-sm mt-2">
-                Quando o vídeo for gravado, ele aparecerá aqui
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-16 text-gray-900">Perguntas Frequentes</h2>
+          <h2 className="text-3xl font-bold text-center mb-16 text-gray-900 dark:text-white">Perguntas Frequentes</h2>
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
               <details
                 key={idx}
-                className="group border border-gray-200 rounded-lg p-6 hover:border-amarelo transition-colors cursor-pointer"
+                className="group border border-gray-200 dark:border-gray-700 rounded-lg p-6 hover:border-amarelo transition-colors cursor-pointer"
               >
-                <summary className="flex items-center justify-between font-semibold text-gray-900 hover:text-amarelo transition-colors">
+                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white hover:text-amarelo transition-colors">
                   <span className="flex items-center gap-3">
                     <HelpCircle className="w-5 h-5 text-amarelo flex-shrink-0" />
                     {faq.pergunta}
@@ -144,7 +128,7 @@ export default function TutorialAgendamentoPage() {
                     ▼
                   </span>
                 </summary>
-                <p className="text-gray-600 mt-4 ml-8">{faq.resposta}</p>
+                <p className="text-gray-600 dark:text-gray-400 mt-4 ml-8">{faq.resposta}</p>
               </details>
             ))}
           </div>
