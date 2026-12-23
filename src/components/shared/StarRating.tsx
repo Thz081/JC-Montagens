@@ -18,7 +18,11 @@ export default function StarRating({
   }
 
   return (
-    <div className={`flex items-center gap-1 ${sizeClasses[size]}`}>
+    <div
+      role="img"
+      aria-label={`Nota ${rating} de ${maxRating}`}
+      className={`flex items-center gap-1 ${sizeClasses[size]}`}
+    >
       {Array.from({ length: maxRating }).map((_, i) => (
         <span
           key={i}

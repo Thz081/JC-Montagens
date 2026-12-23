@@ -3,6 +3,8 @@ import { z } from 'zod'
 import { db } from '@/lib/db'
 import { contatos } from '@/lib/db/schema'
 import { desc } from 'drizzle-orm'
+import { exigirAdmin } from '@/lib/api-auth'
+import { escaparHtml } from '@/lib/html'
 import { checkRateLimit, getClientIP } from '@/lib/rateLimit'
 
 const contatoSchema = z.object({
@@ -43,10 +45,10 @@ export async function POST(req: NextRequest) {
         subject: `Novo contato: ${data.nome}`,
         html: `
           <h2>Novo contato recebido</h2>
-          <p><strong>Nome:</strong> ${data.nome}</p>
-          <p><strong>Telefone:</strong> ${data.telefone}</p>
-          <p><strong>Email:</strong> ${data.email || 'não informado'}</p>
-          <p><strong>Mensagem:</strong> ${data.mensagem || 'não informada'}</p>
+          <p><strong>Nome:</strong> ${escaparHtml(data.nome)}</p>
+          <p><strong>Telefone:</strong> ${escaparHtml(data.telefone)}</p>
+          <p><strong>Email:</strong> ${escaparHtml(data.email || 'não informado')}</p>
+          <p><strong>Mensagem:</strong> ${escaparHtml(data.mensagem || 'não informada')}</p>
         `,
       }).catch(() => {}) // falha silenciosa se Resend não configurado
     }
@@ -69,7 +71,10 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
-      const results = await db.select().from(contatos)
+    const negado = await exigirAdmin()
+    if (negado) return negado
+
+    const results = await db.select().from(contatos).orderBy(desc(contatos.criadoEm))
     return NextResponse.json({ data: results })
   } catch (error) {
     return NextResponse.json({ error: 'Erro interno' }, { status: 500 })

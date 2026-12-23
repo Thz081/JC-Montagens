@@ -67,7 +67,7 @@ export default function ContatoPage() {
               <h2 className="text-2xl font-bold text-preto mb-6">Envie uma mensagem</h2>
 
               {success ? (
-                <div className="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
+                <div role="status" className="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
                   <div className="text-4xl mb-3">✅</div>
                   <h3 className="font-bold text-green-800 text-lg mb-2">Mensagem enviada!</h3>
                   <p className="text-green-700">Entraremos em contato em breve.</p>
@@ -81,12 +81,14 @@ export default function ContatoPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="contato-nome" className="block text-sm font-medium text-gray-700 mb-1">
                       Nome <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
                       required
+                      id="contato-nome"
+                      autoComplete="name"
                       value={form.nome}
                       onChange={(e) => setForm({ ...form, nome: e.target.value })}
                       className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent"
@@ -95,12 +97,14 @@ export default function ContatoPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="contato-telefone" className="block text-sm font-medium text-gray-700 mb-1">
                       Telefone <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="tel"
                       required
+                      id="contato-telefone"
+                      autoComplete="tel"
                       value={form.telefone}
                       onChange={(e) => setForm({ ...form, telefone: e.target.value })}
                       className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent"
@@ -109,11 +113,13 @@ export default function ContatoPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="contato-email" className="block text-sm font-medium text-gray-700 mb-1">
                       Email
                     </label>
                     <input
                       type="email"
+                      id="contato-email"
+                      autoComplete="email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent"
@@ -122,11 +128,12 @@ export default function ContatoPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="contato-mensagem" className="block text-sm font-medium text-gray-700 mb-1">
                       Mensagem
                     </label>
                     <textarea
                       rows={4}
+                      id="contato-mensagem"
                       value={form.mensagem}
                       onChange={(e) => setForm({ ...form, mensagem: e.target.value })}
                       className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo focus:border-transparent resize-none"
@@ -135,7 +142,7 @@ export default function ContatoPage() {
                   </div>
 
                   {error && (
-                    <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
+                    <div role="alert" className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
                       {error}
                     </div>
                   )}

@@ -24,7 +24,7 @@ export const defaultMetadata: Metadata = {
     locale: 'pt_BR',
     url: 'https://jcmontagemdemoveis.com',
     siteName: 'JC Montagem',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
+    images: [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'JC Montagem' }],
   },
   robots: { index: true, follow: true },
 }
@@ -38,7 +38,7 @@ export const jsonLd = {
   url: 'https://jcmontagemdemoveis.com',
   telephone: ['(81) 98318-7475', '(81) 99621-8186'],
   email: 'contato@jcmontagemdemoveis.com',
-  image: 'https://jcmontagemdemoveis.com/logo/logojc.png',
+  image: 'https://jcmontagemdemoveis.com/logo/logojc.jpg',
   priceRange: 'R$',
   currenciesAccepted: 'BRL',
   paymentAccepted: 'Cash, Pix, Credit Card',

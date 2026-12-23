@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, X, Phone, Sun, Moon } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { EMPRESA, getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/lib/constants'
@@ -21,6 +21,15 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const { theme, setTheme } = useTheme()
 
+  useEffect(() => {
+    if (!isOpen) return
+    const fecharComEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false)
+    }
+    document.addEventListener('keydown', fecharComEsc)
+    return () => document.removeEventListener('keydown', fecharComEsc)
+  }, [isOpen])
+
   return (
     <header className="sticky top-0 z-50 bg-white dark:bg-gray-900 dark:bg-gray-900 shadow-sm border-b border-gray-100 dark:border-gray-700 dark:border-gray-800">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -28,7 +37,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 flex-shrink-0">
             <Image
-              src="/logo/logojc.png"
+              src="/logo/logojc.jpg"
               alt="JC Montagem"
               width={48}
               height={48}
@@ -98,7 +107,9 @@ export default function Navbar() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              aria-label="Menu"
+              aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={isOpen}
+              aria-controls="menu-principal"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -107,7 +118,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden border-t border-gray-100 dark:border-gray-700 dark:border-gray-800 py-4 space-y-2 bg-white dark:bg-gray-900 dark:bg-gray-900">
+          <div id="menu-principal" className="md:hidden border-t border-gray-100 dark:border-gray-700 dark:border-gray-800 py-4 space-y-2 bg-white dark:bg-gray-900 dark:bg-gray-900">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -128,6 +139,7 @@ export default function Navbar() {
               </a>
               <Link
                 href="/agendamento"
+                onClick={() => setIsOpen(false)}
                 className="btn-primary w-full justify-center text-sm"
               >
                 Agendar Agora

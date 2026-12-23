@@ -59,10 +59,9 @@ export const etapa5Schema = z.object({
     .email('Email inválido')
     .optional()
     .or(z.literal('')),
-  clienteCidade: z.enum(['jaboatao', 'recife', 'cabo'] as const).refine(
-    (val) => val,
-    { message: 'Selecione uma cidade' }
-  ),
+  clienteCidade: z.enum(['jaboatao', 'recife', 'cabo'] as const, {
+    error: 'Selecione uma cidade',
+  }),
   clienteEndereco: z.string()
     .min(10, 'Endereço incompleto')
     .max(200, 'Máximo 200 caracteres'),
@@ -93,13 +92,7 @@ export const agendamentoCompleteSchema = z.object({
   // Etapa 4
   horaInicio: z.string(),
   // Etapa 5
-  clienteNome: z.string(),
-  clienteTelefone: z.string(),
-  clienteEmail: z.string().optional(),
-  clienteCidade: z.enum(['jaboatao', 'recife', 'cabo'] as const),
-  clienteEndereco: z.string(),
-  clienteComplemento: z.string().optional(),
-  clienteObservacoes: z.string().optional()
+  ...etapa5Schema.shape,
 })
 
 export type Etapa1Input = z.infer<typeof etapa1Schema>

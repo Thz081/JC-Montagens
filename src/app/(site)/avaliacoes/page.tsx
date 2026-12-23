@@ -19,18 +19,27 @@ export default function AvaliacoesPage() {
   const [form, setForm] = useState({ nome: '', nota: 5, texto: '' })
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [erro, setErro] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
+    setErro('')
     try {
       const res = await fetch('/api/avaliacoes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, fonte: 'site' }),
+        body: JSON.stringify({ autorNome: form.nome, nota: form.nota, texto: form.texto }),
       })
-      if (res.ok) setSuccess(true)
-    } catch {}
+      if (res.ok) {
+        setSuccess(true)
+      } else {
+        const data = await res.json().catch(() => null)
+        setErro(data?.error || 'Não foi possível enviar a avaliação. Tente novamente.')
+      }
+    } catch {
+      setErro('Erro de conexão. Tente novamente.')
+    }
     setLoading(false)
   }
 
@@ -92,7 +101,7 @@ export default function AvaliacoesPage() {
                   </div>
                   <div>
                     <p className="font-semibold text-preto text-sm">{av.autorNome}</p>
-                    <p className="text-gray-400 text-xs">{new Date(av.data).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</p>
+                    <p className="text-gray-400 text-xs">{new Date(av.data).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
                   </div>
                 </div>
                 <StarRating rating={av.nota} size="sm" />
@@ -122,10 +131,11 @@ export default function AvaliacoesPage() {
             ) : (
               <form onSubmit={handleSubmit} className="bg-white rounded-xl p-6 shadow-sm space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Seu nome</label>
+                  <label htmlFor="avaliacao-nome" className="block text-sm font-medium text-gray-700 mb-1">Seu nome</label>
                   <input
                     type="text"
                     required
+                    id="avaliacao-nome"
                     value={form.nome}
                     onChange={(e) => setForm({ ...form, nome: e.target.value })}
                     className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo"
@@ -133,13 +143,15 @@ export default function AvaliacoesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Nota</label>
-                  <div className="flex gap-2">
+                  <p id="avaliacao-nota" className="block text-sm font-medium text-gray-700 mb-2">Nota</p>
+                  <div role="group" aria-labelledby="avaliacao-nota" className="flex gap-2">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <button
                         key={n}
                         type="button"
                         onClick={() => setForm({ ...form, nota: n })}
+                        aria-label={`${n} ${n === 1 ? 'estrela' : 'estrelas'}`}
+                        aria-pressed={form.nota === n}
                         className={`text-2xl transition-transform hover:scale-110 ${n <= form.nota ? 'text-amarelo' : 'text-gray-300'}`}
                       >
                         ★
@@ -148,15 +160,21 @@ export default function AvaliacoesPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Comentário</label>
+                  <label htmlFor="avaliacao-texto" className="block text-sm font-medium text-gray-700 mb-1">Comentário</label>
                   <textarea
                     rows={3}
+                    id="avaliacao-texto"
                     value={form.texto}
                     onChange={(e) => setForm({ ...form, texto: e.target.value })}
                     className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amarelo resize-none"
                     placeholder="Conte sua experiência..."
                   />
                 </div>
+                {erro && (
+                  <p role="alert" className="bg-red-50 border border-red-200 rounded-lg p-3 text-red-700 text-sm">
+                    {erro}
+                  </p>
+                )}
                 <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
                   <Send className="w-4 h-4" /> {loading ? 'Enviando...' : 'Enviar avaliação'}
                 </button>

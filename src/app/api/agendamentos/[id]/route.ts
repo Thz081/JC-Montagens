@@ -1,23 +1,37 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/db'
-import { agendamentos } from '@/lib/db/schema'
-import { eq } from 'drizzle-orm'
+import { atualizarAgendamento, excluirAgendamento } from '@/lib/agenda-db'
+import { z } from 'zod'
+import { exigirAdmin, lerId } from '@/lib/api-auth'
+
+const atualizacaoSchema = z.strictObject({
+  status: z.enum(['pendente', 'confirmado', 'em_andamento', 'concluido', 'cancelado']),
+})
 
 export async function PATCH(
   req: NextRequest,
   { params }: { params: { id: string } }
 ) {
   try {
-    const id = parseInt(params.id)
-    const body = await req.json()
+    const negado = await exigirAdmin()
+    if (negado) return negado
 
-    const resultado = await db
-      .update(agendamentos)
-      .set(body)
-      .where(eq(agendamentos.id, id))
-      .returning()
+    const id = lerId(params.id)
+    if (!id) return NextResponse.json({ error: 'Agendamento inválido' }, { status: 400 })
 
-    return NextResponse.json({ data: resultado[0] })
+    const body = atualizacaoSchema.safeParse(await req.json())
+    if (!body.success) {
+      return NextResponse.json({ error: 'Status inválido' }, { status: 400 })
+    }
+
+    const resultado = await atualizarAgendamento(id, body.data)
+    if (resultado.tipo === 'nao-encontrado') {
+      return NextResponse.json({ error: 'Agendamento não encontrado' }, { status: 404 })
+    }
+    if (resultado.tipo === 'indisponivel') {
+      return NextResponse.json({ error: resultado.erro }, { status: 409 })
+    }
+
+    return NextResponse.json({ data: resultado.atualizado })
   } catch (error) {
     console.error('Erro ao atualizar agendamento:', error)
     return NextResponse.json({ error: 'Erro interno' }, { status: 500 })
@@ -29,9 +43,13 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   try {
-    const id = parseInt(params.id)
+    const negado = await exigirAdmin()
+    if (negado) return negado
 
-    await db.delete(agendamentos).where(eq(agendamentos.id, id))
+    const id = lerId(params.id)
+    if (!id) return NextResponse.json({ error: 'Agendamento inválido' }, { status: 400 })
+
+    await excluirAgendamento(id)
 
     return NextResponse.json({ success: true })
   } catch (error) {

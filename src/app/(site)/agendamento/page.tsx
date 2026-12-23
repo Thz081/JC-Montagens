@@ -6,6 +6,8 @@ import { ChevronRight, Calendar, Clock, User, CheckCircle2, AlertCircle } from '
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { agendamentoCompleteSchema, type AgendamentoCompleteInput } from '@/lib/validations/agendamento-form'
+import { formatarTelefone } from '@/lib/utils'
+import { getWhatsAppUrl } from '@/lib/constants'
 
 // Componentes de etapa
 const Etapa1Servico = ({ onNext, valor }: any) => {
@@ -203,12 +205,17 @@ const Etapa3Data = ({ onNext, valor }: any) => {
           </h3>
           <div className="flex gap-2">
             <button
+              type="button"
+              aria-label="Mês anterior"
+              disabled={mes.getFullYear() === hoje.getFullYear() && mes.getMonth() === hoje.getMonth()}
               onClick={() => setMes(new Date(mes.getFullYear(), mes.getMonth() - 1))}
               className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100"
             >
               ←
             </button>
             <button
+              type="button"
+              aria-label="Próximo mês"
               onClick={() => setMes(new Date(mes.getFullYear(), mes.getMonth() + 1))}
               className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100"
             >
@@ -238,6 +245,8 @@ const Etapa3Data = ({ onNext, valor }: any) => {
                 key={dia}
                 onClick={() => onNext(data.toISOString().split('T')[0], true)}
                 disabled={isPassado}
+                aria-label={data.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}
+                aria-pressed={isSelected}
                 className={`p-2 rounded text-sm font-semibold transition-all ${
                   isSelected
                     ? 'bg-amarelo text-black'
@@ -317,28 +326,12 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
   const {
     register,
     formState: { errors },
-    watch,
+    setValue,
     handleSubmit,
   } = useForm({
     resolver: zodResolver(agendamentoCompleteSchema),
     defaultValues: valor,
   })
-
-  const telefone = watch('clienteTelefone')
-
-  // Máscara de telefone
-  const handleTelefoneChange = (e: any) => {
-    let value = e.target.value.replace(/\D/g, '')
-    if (value.length > 11) value = value.slice(0, 11)
-
-    if (value.length <= 2) {
-      e.target.value = value ? `(${value}` : ''
-    } else if (value.length <= 7) {
-      e.target.value = `(${value.slice(0, 2)}) ${value.slice(2)}`
-    } else {
-      e.target.value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`
-    }
-  }
 
   return (
     <motion.div
@@ -353,40 +346,52 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
 
       <form onSubmit={handleSubmit((data) => onNext(data, true))} className="space-y-4">
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Nome *</label>
+          <label htmlFor="clienteNome" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Nome *</label>
           <input
+            id="clienteNome"
+            autoComplete="name"
+            aria-invalid={!!errors.clienteNome}
             {...register('clienteNome')}
             type="text"
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           />
-          {errors.clienteNome && <p className="text-red-600 text-sm mt-1">{String(errors.clienteNome.message)}</p>}
+          {errors.clienteNome && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteNome.message)}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Telefone *</label>
+          <label htmlFor="clienteTelefone" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Telefone *</label>
           <input
-            {...register('clienteTelefone')}
+            id="clienteTelefone"
+            autoComplete="tel"
+            aria-invalid={!!errors.clienteTelefone}
+            {...register('clienteTelefone', {
+              onChange: (e) => setValue('clienteTelefone', formatarTelefone(e.target.value)),
+            })}
             type="tel"
             placeholder="(81) 99999-9999"
-            onChange={handleTelefoneChange}
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           />
-          {errors.clienteTelefone && <p className="text-red-600 text-sm mt-1">{String(errors.clienteTelefone.message)}</p>}
+          {errors.clienteTelefone && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteTelefone.message)}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Email</label>
+          <label htmlFor="clienteEmail" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Email</label>
           <input
+            id="clienteEmail"
+            autoComplete="email"
+            aria-invalid={!!errors.clienteEmail}
             {...register('clienteEmail')}
             type="email"
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           />
-          {errors.clienteEmail && <p className="text-red-600 text-sm mt-1">{String(errors.clienteEmail.message)}</p>}
+          {errors.clienteEmail && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteEmail.message)}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Cidade *</label>
+          <label htmlFor="clienteCidade" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Cidade *</label>
           <select
+            id="clienteCidade"
+            aria-invalid={!!errors.clienteCidade}
             {...register('clienteCidade')}
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           >
@@ -395,22 +400,26 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
             <option value="recife">Recife</option>
             <option value="cabo">Cabo de Santo Agostinho</option>
           </select>
-          {errors.clienteCidade && <p className="text-red-600 text-sm mt-1">{String(errors.clienteCidade.message)}</p>}
+          {errors.clienteCidade && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteCidade.message)}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Endereço *</label>
+          <label htmlFor="clienteEndereco" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Endereço *</label>
           <input
+            id="clienteEndereco"
+            autoComplete="street-address"
+            aria-invalid={!!errors.clienteEndereco}
             {...register('clienteEndereco')}
             type="text"
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
           />
-          {errors.clienteEndereco && <p className="text-red-600 text-sm mt-1">{String(errors.clienteEndereco.message)}</p>}
+          {errors.clienteEndereco && <p role="alert" className="text-red-600 text-sm mt-1">{String(errors.clienteEndereco.message)}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Complemento</label>
+          <label htmlFor="clienteComplemento" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Complemento</label>
           <input
+            id="clienteComplemento"
             {...register('clienteComplemento')}
             type="text"
             placeholder="Apto, bloco, etc..."
@@ -419,8 +428,9 @@ const Etapa5Dados = ({ onNext, valor }: any) => {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Observações</label>
+          <label htmlFor="clienteObservacoes" className="block text-sm font-semibold text-gray-900 dark:text-white mb-2">Observações</label>
           <textarea
+            id="clienteObservacoes"
             {...register('clienteObservacoes')}
             placeholder="Algo que devemos saber?"
             className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo min-h-24"
@@ -535,7 +545,7 @@ const TelaSuccesso = ({ numeroAgendamento, dados }: any) => {
 
       <div className="flex gap-3 pt-4">
         <a
-          href={`https://wa.me/5581983187475?text=Olá! Acabei de fazer o agendamento ${numeroAgendamento} pelo site.`}
+          href={getWhatsAppUrl(`Olá! Acabei de fazer o agendamento ${numeroAgendamento} pelo site.`)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600"
@@ -557,9 +567,10 @@ export default function AgendamentoPage() {
   const [etapa, setEtapa] = useState(1)
   const [loading, setLoading] = useState(false)
   const [numeroAgendamento, setNumeroAgendamento] = useState('')
+  const [erro, setErro] = useState('')
   const [formData, setFormData] = useState<any>({
     tipoServico: '',
-    movelId: null,
+    movelId: undefined,
     descricaoCustomizada: '',
     dataServico: '',
     horaInicio: '',
@@ -572,6 +583,11 @@ export default function AgendamentoPage() {
     clienteObservacoes: '',
   })
 
+  // Cada etapa tem uma altura; sem isso a pessoa pode cair no rodapé
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [etapa])
+
   const handleEtapa1 = (valor: string) => {
     setFormData({ ...formData, tipoServico: valor })
     setEtapa(2)
@@ -581,7 +597,7 @@ export default function AgendamentoPage() {
     if (['conserto', 'regulagem', 'instalacao', 'fixacao_tv'].includes(formData.tipoServico)) {
       setFormData({ ...formData, descricaoCustomizada: valor })
     } else {
-      setFormData({ ...formData, movelId: valor })
+      setFormData({ ...formData, movelId: valor ?? undefined })
     }
     if (advance) setEtapa(3)
   }
@@ -603,26 +619,28 @@ export default function AgendamentoPage() {
 
   const handleConfirm = async () => {
     setLoading(true)
+    setErro('')
     try {
       const res = await fetch('/api/agendamentos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, observacoes: formData.clienteObservacoes || undefined }),
       })
 
       const result = await res.json()
 
       if (!res.ok) {
-        alert(`Erro: ${result.error}`)
+        setErro(result.error || 'Não foi possível confirmar. Tente novamente.')
         setLoading(false)
         return
       }
 
       setNumeroAgendamento(result.numeroAgendamento)
+      setLoading(false)
       setEtapa(7)
     } catch (error) {
       console.error('Erro ao confirmar:', error)
-      alert('Erro ao confirmar agendamento')
+      setErro('Erro de conexão. Tente novamente.')
       setLoading(false)
     }
   }
@@ -633,7 +651,7 @@ export default function AgendamentoPage() {
         {/* Stepper */}
         {etapa < 7 && (
           <div className="mb-12">
-            <div className="flex justify-between mb-4">
+            <div aria-hidden="true" className="flex justify-between mb-4">
               {[1, 2, 3, 4, 5, 6].map((step) => (
                 <div
                   key={step}
@@ -643,10 +661,21 @@ export default function AgendamentoPage() {
                 />
               ))}
             </div>
-            <p className="text-center text-sm text-gray-600 dark:text-gray-400">
+            <p role="status" className="text-center text-sm text-gray-600 dark:text-gray-400">
               Etapa {etapa} de 6
             </p>
           </div>
+        )}
+
+        {etapa > 1 && etapa < 7 && (
+          <button
+            type="button"
+            onClick={() => setEtapa(etapa - 1)}
+            disabled={loading}
+            className="mb-4 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:underline disabled:opacity-50"
+          >
+            ← Voltar
+          </button>
         )}
 
         {/* Conteúdo */}
@@ -662,6 +691,11 @@ export default function AgendamentoPage() {
           {etapa === 3 && <Etapa3Data onNext={handleEtapa3} valor={formData.dataServico} />}
           {etapa === 4 && <Etapa4Horario data={formData.dataServico} onNext={handleEtapa4} valor={formData.horaInicio} />}
           {etapa === 5 && <Etapa5Dados onNext={handleEtapa5} valor={formData} />}
+          {etapa === 6 && erro && (
+            <p role="alert" className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+              {erro}
+            </p>
+          )}
           {etapa === 6 && <Etapa6Confirmacao dados={formData} onConfirm={handleConfirm} loading={loading} />}
           {etapa === 7 && <TelaSuccesso numeroAgendamento={numeroAgendamento} dados={formData} />}
         </div>

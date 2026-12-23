@@ -44,7 +44,7 @@ export default function HeroSectionAnimated() {
           variants={itemVariants}
         >
           <Image
-            src="/logo/logojc.png"
+            src="/logo/logojc.jpg"
             alt="JC Montagem"
             width={80}
             height={80}

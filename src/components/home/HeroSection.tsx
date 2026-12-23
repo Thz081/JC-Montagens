@@ -25,7 +25,7 @@ export default function HeroSection() {
         {/* Logo */}
         <div className="flex justify-center mb-6">
           <Image
-            src="/logo/logojc.png"
+            src="/logo/logojc.jpg"
             alt="JC Montagem"
             width={80}
             height={80}

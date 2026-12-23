@@ -18,6 +18,8 @@ Site profissional para a **JC Montagem**, empresa de montagem e desmontagem de m
 
 ### 1. Instalar dependências
 
+Use o Node.js 22, indicado em `.nvmrc`.
+
 ```bash
 npm install
 ```
@@ -72,10 +74,22 @@ docker-compose exec -e SEED_ADMIN_EMAIL="$SEED_ADMIN_EMAIL" -e SEED_ADMIN_PASSWO
 | --------------------- | --------------------------- |
 | `npm run dev`         | Servidor de desenvolvimento |
 | `npm run build`       | Build de produção           |
+| `npm run lint`        | Verificar o código          |
+| `npm run typecheck`   | Verificar os tipos          |
+| `npm test`            | Testes automatizados        |
+| `npm run test:api`    | Testar a API em banco local |
 | `npm run db:generate` | Gerar migrations            |
 | `npm run db:migrate`  | Executar migrations         |
 | `npm run db:seed`     | Popular banco               |
 | `npm run db:studio`   | Drizzle Studio              |
+
+## Testes
+
+`npm test` não precisa de banco. Ele cobre datas, telefones, agenda, formulário e o bloqueio das rotas administrativas para visitantes.
+
+`npm run test:api` cria agendamentos e avaliações fictícias. Use um PostgreSQL descartável, crie as tabelas com `npm run db:push` e inicie o site antes de rodar. O comando recusa endereços que não sejam locais.
+
+O GitHub Actions executa esses testes, compila o site, inicia a imagem Docker e confere o peso das fotos a cada PR.
 
 ---
 

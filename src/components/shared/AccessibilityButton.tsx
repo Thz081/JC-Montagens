@@ -65,7 +65,8 @@ export function AccessibilityButton() {
         onClick={() => setIsOpen(!isOpen)}
         className="fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-amarelo text-black shadow-lg hover:bg-yellow-400 flex items-center justify-center transition-all"
         title="Acessibilidade"
-        aria-label="Abrir menu de acessibilidade"
+        aria-label="Menu de acessibilidade"
+        aria-expanded={isOpen}
       >
         <Eye className="w-6 h-6" />
       </button>
@@ -87,12 +88,14 @@ export function AccessibilityButton() {
           <div className="space-y-4">
             {/* Tamanho da fonte */}
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">
+              <p id="tamanho-fonte" className="block text-sm font-semibold text-gray-900 mb-2">
                 Tamanho da Fonte
-              </label>
-              <div className="flex gap-2">
+              </p>
+              <div role="group" aria-labelledby="tamanho-fonte" className="flex gap-2">
                 <button
                   onClick={() => handleFontSize('small')}
+                  aria-label="Fonte menor"
+                  aria-pressed={fontSize === 'small'}
                   className={`px-3 py-1 rounded text-sm ${
                     fontSize === 'small'
                       ? 'bg-amarelo text-black'
@@ -103,6 +106,8 @@ export function AccessibilityButton() {
                 </button>
                 <button
                   onClick={() => handleFontSize('normal')}
+                  aria-label="Fonte normal"
+                  aria-pressed={fontSize === 'normal'}
                   className={`px-3 py-1 rounded text-sm ${
                     fontSize === 'normal'
                       ? 'bg-amarelo text-black'
@@ -113,6 +118,8 @@ export function AccessibilityButton() {
                 </button>
                 <button
                   onClick={() => handleFontSize('large')}
+                  aria-label="Fonte maior"
+                  aria-pressed={fontSize === 'large'}
                   className={`px-3 py-1 rounded text-sm ${
                     fontSize === 'large'
                       ? 'bg-amarelo text-black'

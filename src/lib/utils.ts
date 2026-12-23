@@ -14,8 +14,10 @@ export function formatCurrency(value: number | string): string {
 }
 
 export function formatDate(date: string | Date): string {
+  // Datas sem horário são lidas em UTC; formatar no fuso local mostraria o dia anterior
+  const somenteData = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)
   const d = typeof date === 'string' ? new Date(date) : date
-  return new Intl.DateTimeFormat('pt-BR').format(d)
+  return new Intl.DateTimeFormat('pt-BR', somenteData ? { timeZone: 'UTC' } : undefined).format(d)
 }
 
 export function slugify(text: string): string {
@@ -23,10 +25,8 @@ export function slugify(text: string): string {
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
 }
 
 export function getInitials(name: string): string {
@@ -54,4 +54,17 @@ export function addMinutes(time: string, minutes: number): string {
 export function timeToMinutes(time: string): number {
   const [hours, mins] = time.split(':').map(Number)
   return hours * 60 + mins
+}
+
+/** Formata celular ou telefone fixo enquanto a pessoa digita. */
+export function formatarTelefone(valor: string): string {
+  const numeros = valor.replace(/\D/g, '').slice(0, 11)
+  if (numeros.length === 0) return ''
+  if (numeros.length <= 2) return `(${numeros}`
+
+  const ddd = numeros.slice(0, 2)
+  const resto = numeros.slice(2)
+  const corte = numeros.length === 11 ? 5 : 4
+  if (resto.length <= corte) return `(${ddd}) ${resto}`
+  return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`
 }

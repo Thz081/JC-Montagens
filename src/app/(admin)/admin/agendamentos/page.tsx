@@ -41,6 +41,7 @@ export default function AdminAgendamentosPage() {
   const [tab, setTab] = useState<'lista' | 'calendario'>('lista')
   const [agendamentos, setAgendamentos] = useState<Agendamento[]>([])
   const [loading, setLoading] = useState(true)
+  const [erroAgenda, setErroAgenda] = useState('')
   const [filtroStatus, setFiltroStatus] = useState('todos')
   const [search, setSearch] = useState('')
   const [mesSelecionado, setMesSelecionado] = useState(new Date())
@@ -63,13 +64,19 @@ export default function AdminAgendamentosPage() {
 
   const handleStatusChange = async (id: number, novoStatus: string) => {
     try {
-      await fetch(`/api/agendamentos/${id}`, {
+      setErroAgenda('')
+      const res = await fetch(`/api/agendamentos/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: novoStatus }),
       })
+      if (!res.ok) {
+        const resposta = await res.json().catch(() => null)
+        setErroAgenda(resposta?.error || 'Não foi possível atualizar o agendamento.')
+      }
       fetchAgendamentos()
     } catch (error) {
+      setErroAgenda('Não foi possível atualizar o agendamento.')
       console.error('Erro ao atualizar:', error)
     }
   }
@@ -138,6 +145,8 @@ export default function AdminAgendamentosPage() {
           </span>
         </div>
       </div>
+
+      {erroAgenda && <p role="alert" className="mb-4 rounded-lg border border-red-400 p-3 text-red-700 dark:text-red-300">{erroAgenda}</p>}
 
       {/* Tabs */}
       <div className="flex gap-1 bg-gray-100 rounded-lg p-1 mb-6 w-fit">

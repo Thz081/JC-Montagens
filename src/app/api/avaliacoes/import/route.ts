@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { avaliacoes } from '@/lib/db/schema'
 import { z } from 'zod'
+import { exigirAdmin } from '@/lib/api-auth'
 
 const avaliacaoSchema = z.object({
   autorNome: z.string().min(2).max(100),
@@ -14,6 +15,9 @@ const avaliacaoSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
+    const negado = await exigirAdmin()
+    if (negado) return negado
+
     const body = await req.json()
     const { avaliacoes: dados } = body
 

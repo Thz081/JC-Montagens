@@ -1,22 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { db } from '@/lib/db'
-import { agendamentos, bloqueiosAgenda, moveis } from '@/lib/db/schema'
+import { agendamentos } from '@/lib/db/schema'
+import { dataAgendaValida, erroAgenda, horarioDoDia, horaParaMinutos, minutosParaHora } from '@/lib/agenda'
+import { consultarAgenda, travarDia } from '@/lib/agenda-db'
+import { AGENDAMENTO } from '@/lib/constants'
 import { checkRateLimit, getClientIP } from '@/lib/rateLimit'
-import { and, eq, gte, lte, sql } from 'drizzle-orm'
-
-// Converter HH:MM para minutos
-function timeToMinutes(timeStr: string): number {
-  const [h, m] = timeStr.split(':').map(Number)
-  return h * 60 + m
-}
-
-// Converter minutos para HH:MM
-function minutesToTime(minutes: number): string {
-  const h = Math.floor(minutes / 60)
-  const m = minutes % 60
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
-}
+import { exigirAdmin } from '@/lib/api-auth'
 
 const agendamentoSchema = z.object({
   clienteNome: z.string()
@@ -41,23 +31,11 @@ const agendamentoSchema = z.object({
   ] as const),
   movelId: z.number().int().optional(),
   descricaoCustomizada: z.string().max(500).optional(),
-  dataServico: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato: YYYY-MM-DD'),
+  dataServico: z.string().refine(dataAgendaValida, 'Data inválida'),
   horaInicio: z.string().regex(/^\d{2}:\d{2}$/, 'Formato: HH:MM'),
   duracaoMin: z.number().int().positive().default(60),
   observacoes: z.string().max(500).optional(),
 })
-
-// Gerar número sequencial do agendamento
-async function gerarNumeroAgendamento(): Promise<string> {
-  const ultimoAgendamento = await db
-    .select({ id: agendamentos.id })
-    .from(agendamentos)
-    .orderBy(sql`${agendamentos.id} DESC`)
-    .limit(1)
-
-  const proximoId = (ultimoAgendamento[0]?.id || 0) + 1
-  return `#${String(proximoId).padStart(4, '0')}`
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -84,101 +62,49 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Validação 2: Verificar bloqueios
-    const bloqueios = await db
-      .select()
-      .from(bloqueiosAgenda)
-      .where(eq(bloqueiosAgenda.data, data.dataServico as any))
+    // A verificação e a inserção precisam compartilhar a trava de dia.
+    const reserva = await db.transaction(async tx => {
+      await travarDia(tx, data.dataServico)
+      const dia = await consultarAgenda(tx, data.dataServico)
+      const erro = erroAgenda(horarioDoDia(data.dataServico), data.horaInicio, data.duracaoMin, dia)
+      if (erro) return { erro } as const
 
-    const diaBloqueadoInteiro = bloqueios.some((b) => b.diaInteiro)
-    if (diaBloqueadoInteiro) {
-      return NextResponse.json(
-        { error: 'Este dia está indisponível' },
-        { status: 400 }
+      const horaFim = minutosParaHora(
+        horaParaMinutos(data.horaInicio) + data.duracaoMin + AGENDAMENTO.intervaloEntreServicosMin
       )
+
+      const resultado = await tx.insert(agendamentos).values({
+        clienteNome: data.clienteNome,
+        clienteTelefone: data.clienteTelefone,
+        clienteEmail: data.clienteEmail || null,
+        clienteCidade: data.clienteCidade,
+        clienteEndereco: [data.clienteEndereco, data.clienteComplemento].filter(Boolean).join(' - '),
+        tipoServico: data.tipoServico,
+        movelId: data.movelId || null,
+        descricaoCustomizada: data.descricaoCustomizada || null,
+        dataServico: data.dataServico,
+        horaInicio: data.horaInicio,
+        horaFim: horaFim,
+        duracaoMin: data.duracaoMin,
+        observacoes: data.observacoes || null,
+        status: 'pendente',
+        origem: 'site',
+      }).returning()
+      return { agendamento: resultado[0] } as const
+    }, { isolationLevel: 'read committed' })
+
+    if ('erro' in reserva) {
+      return NextResponse.json({ error: reserva.erro }, { status: 400 })
     }
 
-    // Validação 3: Verificar capacidade máxima (5 agendamentos por dia)
-    const agendamentosDodia = await db
-      .select()
-      .from(agendamentos)
-      .where(eq(agendamentos.dataServico, data.dataServico as any))
-
-    if (agendamentosDodia.length >= 5) {
-      return NextResponse.json(
-        { error: 'Dia lotado. Escolha outra data.' },
-        { status: 400 }
-      )
-    }
-
-    // Validação 4: Verificar conflito de horário
-    const horaInicioMin = timeToMinutes(data.horaInicio)
-    const horaFimMin = horaInicioMin + data.duracaoMin + 30 // +30min de intervalo
-
-    let temConflito = false
-    for (const ag of agendamentosDodia) {
-      const agInicioMin = timeToMinutes(ag.horaInicio)
-      const agFimMin = agInicioMin + ag.duracaoMin
-
-      // Verificar sobreposição
-      if (horaInicioMin < agFimMin && horaFimMin > agInicioMin) {
-        temConflito = true
-        break
-      }
-    }
-
-    if (temConflito) {
-      return NextResponse.json(
-        { error: 'Horário indisponível. Escolha outro.' },
-        { status: 400 }
-      )
-    }
-
-    // Validação 5: Verificar bloqueios parciais
-    for (const bloqueio of bloqueios) {
-      if (!bloqueio.diaInteiro && bloqueio.horaInicio && bloqueio.horaFim) {
-        const bloqInicioMin = timeToMinutes(bloqueio.horaInicio)
-        const bloqFimMin = timeToMinutes(bloqueio.horaFim)
-
-        if (horaInicioMin < bloqFimMin && horaFimMin > bloqInicioMin) {
-          return NextResponse.json(
-            { error: 'Horário indisponível neste período' },
-            { status: 400 }
-          )
-        }
-      }
-    }
-
-    // Calcular horaFim
-    const horaFim = minutesToTime(horaFimMin)
-
-    // Gerar número do agendamento
-    const numeroAgendamento = await gerarNumeroAgendamento()
-
-    // Criar agendamento
-    const resultado = await db.insert(agendamentos).values({
-      clienteNome: data.clienteNome,
-      clienteTelefone: data.clienteTelefone,
-      clienteEmail: data.clienteEmail || null,
-      clienteCidade: data.clienteCidade,
-      clienteEndereco: data.clienteEndereco,
-      tipoServico: data.tipoServico,
-      movelId: data.movelId || null,
-      descricaoCustomizada: data.descricaoCustomizada || null,
-      dataServico: data.dataServico as any,
-      horaInicio: data.horaInicio as any,
-      horaFim: horaFim as any,
-      duracaoMin: data.duracaoMin,
-      observacoes: data.observacoes || null,
-      status: 'pendente',
-      origem: 'site',
-    }).returning()
+    // O número sai do registro salvo, para dois pedidos simultâneos não repetirem
+    const numeroAgendamento = `#${String(reserva.agendamento.id).padStart(4, '0')}`
 
     return NextResponse.json({
       success: true,
       message: 'Agendamento realizado com sucesso!',
       numeroAgendamento,
-      agendamento: resultado[0]
+      agendamento: reserva.agendamento
     })
   } catch (error) {
     if (error instanceof z.ZodError) {
@@ -194,6 +120,9 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
+    const negado = await exigirAdmin()
+    if (negado) return negado
+
     const results = await db.select().from(agendamentos)
     return NextResponse.json({ data: results })
   } catch (error) {
