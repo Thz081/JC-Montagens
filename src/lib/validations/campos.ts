@@ -7,11 +7,12 @@ const limpar = (valor: unknown) => {
   return valor.trim() || null
 }
 
-/** Aceita "80", "80.50", "80,50" e "1.200,50". */
+/** Aceita "80", "80.50", "80,50", "1.200" e "1.200,50". */
 const paraNumero = (valor: unknown) => {
   const texto = limpar(valor)
   if (typeof texto !== 'string') return texto
-  return Number(texto.includes(',') ? texto.replace(/\./g, '').replace(',', '.') : texto)
+  const comMilhar = texto.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(texto)
+  return Number(comMilhar ? texto.replace(/\./g, '').replace(',', '.') : texto)
 }
 
 const mensagem = (falta: string, errado = falta) => ({

@@ -30,6 +30,7 @@ describe('cadastro de móveis', () => {
   it.each([
     ['80,50', '80.50'],
     ['80.5', '80.50'],
+    ['1.200', '1200.00'],
     ['1.200,50', '1200.50'],
   ])('entende o preço %s', (digitado, guardado) => {
     expect(movelSchema.parse({ ...movel, precoMontagemDe: digitado }).precoMontagemDe).toBe(guardado)
