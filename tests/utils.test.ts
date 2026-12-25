@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { escaparHtml } from '@/lib/html'
-import { formatarTelefone, formatDate, slugify } from '@/lib/utils'
+import { formatarTelefone, formatDate, numeroWhatsApp, slugify } from '@/lib/utils'
 
 describe('formatação', () => {
   it('mantém o dia de datas sem horário no fuso do Recife', () => {
@@ -16,8 +16,13 @@ describe('formatação', () => {
     expect(formatarTelefone(digitado)).toBe(esperado)
   })
 
+  it.each(['(81) 90000-0000', '081 90000-0000', '+55 81 90000-0000'])('monta o número do WhatsApp de %s', (telefone) => {
+    expect(numeroWhatsApp(telefone)).toBe('5581900000000')
+  })
+
   it('gera endereços sem acentos ou hífens nas pontas', () => {
     expect(slugify('  Guarda-roupa é 6 portas! ')).toBe('guarda-roupa-e-6-portas')
+    expect(slugify('Cômoda com gavetões')).toBe('comoda-com-gavetoes')
   })
 
   it('escapa marcação enviada por visitantes', () => {
