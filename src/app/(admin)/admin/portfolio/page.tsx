@@ -72,7 +72,7 @@ export default function AdminPortfolioPage() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Portfólio</h1>
-          <p className="text-gray-500 text-sm mt-1">Fotos dos trabalhos exibidas no site</p>
+          <p className="text-gray-600 text-sm mt-1">Fotos dos trabalhos exibidas no site</p>
         </div>
         <button
           onClick={() => setMostrarForm(!mostrarForm)}
@@ -130,12 +130,12 @@ export default function AdminPortfolioPage() {
       )}
 
       {carregando ? (
-        <p className="text-gray-500 text-sm">Carregando...</p>
+        <p className="text-gray-600 text-sm">Carregando...</p>
       ) : trabalhos.length === 0 ? (
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
           <ImageIcon className="w-16 h-16 mx-auto mb-4 text-gray-300" />
           <h2 className="font-semibold text-gray-700 mb-2">Nenhum trabalho cadastrado</h2>
-          <p className="text-gray-500 text-sm">Adicione fotos reais dos serviços para mostrar o portfólio no site.</p>
+          <p className="text-gray-600 text-sm">Adicione fotos reais dos serviços para mostrar o portfólio no site.</p>
         </div>
       ) : (
         <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -145,9 +145,9 @@ export default function AdminPortfolioPage() {
               <div className="p-3 flex items-start justify-between gap-2">
                 <div>
                   <p className="font-semibold text-gray-900 text-sm">{trabalho.titulo}</p>
-                  <p className="text-gray-500 text-xs">{trabalho.clienteCidade}</p>
+                  <p className="text-gray-600 text-xs">{trabalho.clienteCidade}</p>
                 </div>
-                <button onClick={() => excluir(trabalho)} aria-label={`Excluir ${trabalho.titulo}`} className="p-1 text-gray-500 hover:text-red-600">
+                <button onClick={() => excluir(trabalho)} aria-label={`Excluir ${trabalho.titulo}`} className="p-1 text-gray-600 hover:text-red-600">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>

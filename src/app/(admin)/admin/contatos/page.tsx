@@ -42,7 +42,7 @@ export default function AdminContatosPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900">Contatos</h1>
-        <p className="text-gray-500 text-sm mt-1">
+        <p className="text-gray-600 text-sm mt-1">
           Mensagens do formulário do site
           {novas > 0 && ` · ${novas} ${novas === 1 ? 'nova' : 'novas'}`}
         </p>
@@ -54,7 +54,7 @@ export default function AdminContatosPage() {
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
           <MessageSquare className="w-16 h-16 mx-auto mb-4 text-gray-300" />
           <h2 className="font-semibold text-gray-700 mb-2">Nenhuma mensagem recebida</h2>
-          <p className="text-gray-500 text-sm">As mensagens do formulário de contato aparecem aqui.</p>
+          <p className="text-gray-600 text-sm">As mensagens do formulário de contato aparecem aqui.</p>
         </div>
       )}
 
@@ -72,7 +72,7 @@ export default function AdminContatosPage() {
                 )}
               </h2>
               {contato.criadoEm && (
-                <time dateTime={String(contato.criadoEm)} className="text-xs text-gray-500">
+                <time dateTime={String(contato.criadoEm)} className="text-xs text-gray-600">
                   {quando.format(new Date(contato.criadoEm))}
                 </time>
               )}

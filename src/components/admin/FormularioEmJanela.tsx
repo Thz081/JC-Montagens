@@ -41,7 +41,7 @@ export default function FormularioEmJanela({ titulo, erro, salvando, aoSalvar, a
       >
         <div className="sticky top-0 z-10 flex items-center justify-between p-6 border-b border-gray-200 bg-white">
           <h2 id="titulo-da-janela" className="text-xl font-bold">{titulo}</h2>
-          <button type="button" onClick={aoFechar} aria-label="Fechar" className="p-1 text-gray-500 hover:text-gray-700">
+          <button type="button" onClick={aoFechar} aria-label="Fechar" className="p-1 text-gray-600 hover:text-gray-700">
             <X className="w-6 h-6" />
           </button>
         </div>

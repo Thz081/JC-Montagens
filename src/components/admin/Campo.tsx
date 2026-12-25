@@ -56,7 +56,7 @@ export default function Campo({
         />
       )}
       {(erro || dica) && (
-        <p id={`${id}-ajuda`} className={`mt-1 text-xs ${erro ? 'text-red-700' : 'text-gray-500'}`}>
+        <p id={`${id}-ajuda`} className={`mt-1 text-xs ${erro ? 'text-red-700' : 'text-gray-600'}`}>
           {erro || dica}
         </p>
       )}

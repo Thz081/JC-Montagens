@@ -50,7 +50,7 @@ export default function AdminUploadsPage() {
     <div className="max-w-3xl">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900">Fotos dos montadores</h1>
-        <p className="text-gray-500 text-sm mt-1">Aparecem na página Nossos Montadores</p>
+        <p className="text-gray-600 text-sm mt-1">Aparecem na página Nossos Montadores</p>
       </div>
 
       <Aviso texto={aviso} />

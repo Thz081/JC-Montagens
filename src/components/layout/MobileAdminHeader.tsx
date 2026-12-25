@@ -11,9 +11,11 @@ export default function MobileAdminHeader() {
     <>
       {/* Mobile Header */}
       <div className="lg:hidden flex items-center justify-between p-4 bg-white border-b border-gray-200">
-        <h1 className="text-lg font-bold text-gray-900">JC Montagem</h1>
+        <p className="text-lg font-bold text-gray-900">JC Montagem</p>
         <button
           onClick={() => setSidebarOpen(true)}
+          aria-label="Abrir menu"
+          aria-expanded={sidebarOpen}
           className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
         >
           <Menu className="w-6 h-6 text-gray-900" />
@@ -34,6 +36,7 @@ export default function MobileAdminHeader() {
               <h2 className="font-bold text-white">Menu</h2>
               <button
                 onClick={() => setSidebarOpen(false)}
+                aria-label="Fechar menu"
                 className="p-2 hover:bg-gray-800 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />

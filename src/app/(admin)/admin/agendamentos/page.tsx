@@ -137,7 +137,7 @@ export default function AdminAgendamentosPage() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Agendamentos</h1>
-          <p className="text-gray-500 text-sm mt-1">Gerencie os agendamentos de serviços</p>
+          <p className="text-gray-600 text-sm mt-1">Gerencie os agendamentos de serviços</p>
         </div>
         <div className="flex gap-2">
           <span className="bg-yellow-100 text-yellow-800 text-xs font-semibold px-3 py-1 rounded-full">
@@ -155,7 +155,7 @@ export default function AdminAgendamentosPage() {
             key={t}
             onClick={() => setTab(t as 'lista' | 'calendario')}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-              tab === t ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              tab === t ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-700'
             }`}
           >
             {t === 'lista' ? 'Lista' : 'Calendário'}
@@ -170,13 +170,15 @@ export default function AdminAgendamentosPage() {
           <div className="bg-white p-4 rounded-lg border border-gray-200 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <input
-                type="text"
+                type="search"
+                aria-label="Buscar por nome, telefone ou endereço"
                 placeholder="Buscar por nome, telefone ou endereço..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="p-2 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
               />
               <select
+                aria-label="Filtrar por situação"
                 value={filtroStatus}
                 onChange={(e) => setFiltroStatus(e.target.value)}
                 className="p-2 border border-gray-300 rounded-lg focus:outline-none focus:border-amarelo"
@@ -209,24 +211,24 @@ export default function AdminAgendamentosPage() {
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-3">
                     <div>
-                      <p className="text-xs text-gray-500 uppercase">Cliente</p>
+                      <p className="text-xs text-gray-600 uppercase">Cliente</p>
                       <p className="font-semibold text-gray-900">{ag.clienteNome}</p>
                       <p className="text-sm text-gray-600">{ag.clienteTelefone}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500 uppercase">Data e Hora</p>
+                      <p className="text-xs text-gray-600 uppercase">Data e Hora</p>
                       <p className="font-semibold text-gray-900">
                         {format(new Date(ag.dataServico + 'T00:00:00'), 'dd/MM/yyyy', { locale: ptBR })}
                       </p>
                       <p className="text-sm text-gray-600">{ag.horaInicio} - {ag.horaFim}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500 uppercase">Serviço</p>
+                      <p className="text-xs text-gray-600 uppercase">Serviço</p>
                       <p className="font-semibold text-gray-900 capitalize">{ag.tipoServico}</p>
                       <p className="text-sm text-gray-600">{ag.duracaoMin} minutos</p>
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500 uppercase">Status</p>
+                      <p className="text-xs text-gray-600 uppercase">Status</p>
                       <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${statusColors[ag.status]}`}>
                         {statusLabels[ag.status]}
                       </span>
@@ -240,6 +242,7 @@ export default function AdminAgendamentosPage() {
                     </div>
                     <div className="flex gap-2">
                       <select
+                        aria-label={`Situação do agendamento de ${ag.clienteNome}`}
                         value={ag.status}
                         onChange={(e) => handleStatusChange(ag.id, e.target.value)}
                         className="px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:border-amarelo"
@@ -252,6 +255,7 @@ export default function AdminAgendamentosPage() {
                       </select>
                       <button
                         onClick={() => handleDelete(ag.id)}
+                        aria-label={`Apagar agendamento de ${ag.clienteNome}`}
                         className="p-1 text-red-600 hover:bg-red-50 rounded"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -277,12 +281,14 @@ export default function AdminAgendamentosPage() {
               <div className="flex gap-2">
                 <button
                   onClick={() => setMesSelecionado(new Date(mesSelecionado.getFullYear(), mesSelecionado.getMonth() - 1))}
+                  aria-label="Mês anterior"
                   className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100"
                 >
                   ←
                 </button>
                 <button
                   onClick={() => setMesSelecionado(new Date(mesSelecionado.getFullYear(), mesSelecionado.getMonth() + 1))}
+                  aria-label="Próximo mês"
                   className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100"
                 >
                   →

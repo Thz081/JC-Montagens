@@ -92,7 +92,7 @@ export default function AdminSobrePage() {
     <div>
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900">Sobre a Empresa</h1>
-        <p className="text-gray-500 text-sm mt-1">Edite as informações da seção "Sobre" do site</p>
+        <p className="text-gray-600 text-sm mt-1">Edite as informações da seção "Sobre" do site</p>
       </div>
 
       {message && (

@@ -22,7 +22,7 @@ export default function AcoesDoItem({ nome, ativo, aoEditar, aoAlternar, aoApaga
         onClick={aoAlternar}
         title={acaoAtivo}
         aria-label={`${acaoAtivo} ${nome}`}
-        className={`${estilo} ${ativo ? 'text-green-600' : 'text-gray-500'}`}
+        className={`${estilo} ${ativo ? 'text-green-600' : 'text-gray-600'}`}
       >
         <Chave className="w-4 h-4" />
       </button>

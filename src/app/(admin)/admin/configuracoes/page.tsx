@@ -18,7 +18,7 @@ function Quadro({ titulo, linhas }: { titulo: string; linhas: string[][] }) {
       <dl className="divide-y divide-gray-100 text-sm">
         {linhas.map(([rotulo, valor]) => (
           <div key={rotulo} className="py-2 grid grid-cols-[7rem_minmax(0,1fr)] gap-4">
-            <dt className="text-gray-500">{rotulo}</dt>
+            <dt className="text-gray-600">{rotulo}</dt>
             <dd className="text-gray-900 break-words">{valor}</dd>
           </div>
         ))}
@@ -32,7 +32,7 @@ export default function AdminConfiguracoesPage() {
     <div className="max-w-3xl">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900">Configurações</h1>
-        <p className="text-gray-500 text-sm mt-1">Dados que o site usa hoje</p>
+        <p className="text-gray-600 text-sm mt-1">Dados que o site usa hoje</p>
       </div>
 
       <p className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 text-sm text-blue-900">

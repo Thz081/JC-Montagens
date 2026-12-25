@@ -145,7 +145,7 @@ export default function AdminAvaliacoesPage() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Avaliações</h1>
-          <p className="text-gray-500 text-sm mt-1">Modere as avaliações recebidas</p>
+          <p className="text-gray-600 text-sm mt-1">Modere as avaliações recebidas</p>
         </div>
         <div className="flex gap-2">
           <button
@@ -306,7 +306,7 @@ export default function AdminAvaliacoesPage() {
             key={t}
             onClick={() => setTab(t)}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-              tab === t ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              tab === t ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-700'
             }`}
           >
             {t.charAt(0).toUpperCase() + t.slice(1)}
@@ -321,7 +321,7 @@ export default function AdminAvaliacoesPage() {
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
           <Star className="w-16 h-16 mx-auto mb-4 text-gray-300" />
           <h3 className="font-semibold text-gray-700 mb-2">Nenhuma avaliação</h3>
-          <p className="text-gray-500 text-sm">Nenhuma avaliação encontrada nesta categoria.</p>
+          <p className="text-gray-600 text-sm">Nenhuma avaliação encontrada nesta categoria.</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -344,7 +344,7 @@ export default function AdminAvaliacoesPage() {
                         />
                       ))}
                     </div>
-                    <span className="text-xs text-gray-500">{av.data}</span>
+                    <span className="text-xs text-gray-600">{av.data}</span>
                     <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">{av.fonte}</span>
                   </div>
                 </div>
@@ -353,6 +353,8 @@ export default function AdminAvaliacoesPage() {
                     onClick={() => handleToggleDestaque(av.id, av.destaque)}
                     className={`p-2 rounded ${av.destaque ? 'bg-amarelo text-black' : 'bg-gray-100 text-gray-600'}`}
                     title="Destaque"
+                    aria-label={`Destacar avaliação de ${av.autorNome}`}
+                    aria-pressed={av.destaque}
                   >
                     <Star className="w-4 h-4" />
                   </button>
@@ -360,11 +362,14 @@ export default function AdminAvaliacoesPage() {
                     onClick={() => handleToggleAprovacao(av.id, av.aprovada)}
                     className={`p-2 rounded ${av.aprovada ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}
                     title={av.aprovada ? 'Aprovada' : 'Reprovada'}
+                    aria-label={`Aprovar avaliação de ${av.autorNome}`}
+                    aria-pressed={av.aprovada}
                   >
                     {av.aprovada ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
                   </button>
                   <button
                     onClick={() => handleDeletar(av.id)}
+                    aria-label={`Apagar avaliação de ${av.autorNome}`}
                     className="p-2 rounded bg-red-100 text-red-600 hover:bg-red-200"
                   >
                     <Trash2 className="w-4 h-4" />

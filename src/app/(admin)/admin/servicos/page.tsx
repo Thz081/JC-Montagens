@@ -43,7 +43,7 @@ export default function AdminServicosPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Serviços</h1>
-          <p className="text-gray-500 text-sm mt-1">Serviços oferecidos pela empresa</p>
+          <p className="text-gray-600 text-sm mt-1">Serviços oferecidos pela empresa</p>
         </div>
         <button
           onClick={() => cadastro.abrir()}
@@ -69,7 +69,7 @@ export default function AdminServicosPage() {
 
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
         {visiveis.length === 0 ? (
-          <div className="text-center py-12 text-gray-500">
+          <div className="text-center py-12 text-gray-600">
             <Wrench className="w-12 h-12 mx-auto mb-3 opacity-40" />
             <p>{cadastro.itens.length === 0 ? 'Nenhum serviço cadastrado' : 'Nenhum serviço com esse nome'}</p>
           </div>

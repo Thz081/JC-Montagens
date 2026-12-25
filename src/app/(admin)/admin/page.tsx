@@ -122,7 +122,7 @@ export default async function AdminDashboard() {
     <div className="p-6">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-500 text-sm mt-1">
+        <p className="text-gray-600 text-sm mt-1">
           Visão geral da JC Montagem
         </p>
       </div>
@@ -145,7 +145,7 @@ export default async function AdminDashboard() {
               <p className="text-3xl font-extrabold text-gray-900">
                 {card.value}
               </p>
-              <p className="text-gray-500 text-sm mt-1">
+              <p className="text-gray-600 text-sm mt-1">
                 {card.label}
               </p>
             </Link>
@@ -159,7 +159,7 @@ export default async function AdminDashboard() {
         <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-bold text-gray-900">Próximos agendamentos</h2>
-            <Link href="/admin/agendamentos" className="text-xs text-amarelo hover:underline">
+            <Link href="/admin/agendamentos" className="text-xs text-amarelo-escuro hover:underline">
               Ver todos
             </Link>
           </div>
@@ -179,7 +179,7 @@ export default async function AdminDashboard() {
                     <p className="font-medium text-sm text-gray-900">
                       {ag.clienteNome}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-gray-600">
                       {ag.dataServico} às {ag.horaInicio}
                     </p>
                   </div>
@@ -206,7 +206,7 @@ export default async function AdminDashboard() {
         <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-bold text-gray-900">Contatos recentes</h2>
-            <Link href="/admin/contatos" className="text-xs text-amarelo hover:underline">
+            <Link href="/admin/contatos" className="text-xs text-amarelo-escuro hover:underline">
               Ver todos
             </Link>
           </div>
@@ -226,7 +226,7 @@ export default async function AdminDashboard() {
                     <p className="font-medium text-sm text-gray-900">
                       {c.nome}
                     </p>
-                    <p className="text-xs text-gray-500">{c.telefone}</p>
+                    <p className="text-xs text-gray-600">{c.telefone}</p>
                   </div>
                   {!c.lido && (
                     <span className="text-xs px-2 py-1 rounded-full bg-orange-100 text-orange-700 font-medium">
