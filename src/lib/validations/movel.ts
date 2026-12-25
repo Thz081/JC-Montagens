@@ -1,27 +1,38 @@
 import { z } from 'zod'
+import { categoriaMovelEnum } from '@/lib/db/schema'
+import {
+  enderecoDaPagina, faixaValida, fotoOpcional, inteiro, inteiroOpcional,
+  texto, textoOpcional, valor, valorOpcional,
+} from './campos'
 
-export const movelSchema = z.object({
-  nome: z.string().min(2).max(200).trim(),
-  slug: z.string().min(2).max(220).regex(/^[a-z0-9-]+$/, 'Slug inválido').optional(),
-  categoria: z.enum([
-    'quarto', 'sala', 'cozinha', 'escritorio', 'banheiro',
-    'area_varanda', 'infantil', 'outro'
-  ]),
-  descricao: z.string().max(1000).optional(),
-  marcaFabricante: z.string().max(100).optional(),
-  alturaEstimadaCm: z.number().int().positive().optional(),
-  larguraEstimadaCm: z.number().int().positive().optional(),
-  profundidadeEstimadaCm: z.number().int().positive().optional(),
-  tempoMontagemMin: z.number().int().min(15).max(480),
-  precoMontagemDe: z.number().positive(),
-  precoMontagemAte: z.number().positive().optional(),
-  tempoDesmontageemMin: z.number().int().min(15).max(480).optional(),
-  precoDesmontageemDe: z.number().positive().optional(),
-  precoDesmontageemAte: z.number().positive().optional(),
-  ativo: z.boolean().default(true),
-  destaque: z.boolean().default(false),
-  observacoes: z.string().max(1000).optional(),
-  fotoUrl: z.string().url().optional(),
-})
+const erroFaixa = 'Use um valor igual ou maior que o preço inicial'
 
-export type MovelInput = z.infer<typeof movelSchema>
+export const movelSchema = z
+  .object({
+    nome: texto(200),
+    slug: enderecoDaPagina,
+    categoria: z.enum(categoriaMovelEnum.enumValues, 'Escolha uma categoria'),
+    descricao: textoOpcional(1000),
+    marcaFabricante: textoOpcional(100),
+    alturaEstimadaCm: inteiroOpcional,
+    larguraEstimadaCm: inteiroOpcional,
+    profundidadeEstimadaCm: inteiroOpcional,
+    tempoMontagemMin: inteiro,
+    precoMontagemDe: valor,
+    precoMontagemAte: valorOpcional,
+    tempoDesmontageemMin: inteiroOpcional,
+    precoDesmontageemDe: valorOpcional,
+    precoDesmontageemAte: valorOpcional,
+    ativo: z.boolean().default(true),
+    destaque: z.boolean().default(false),
+    observacoes: textoOpcional(1000),
+    fotoUrl: fotoOpcional,
+  })
+  .refine((m) => faixaValida(m.precoMontagemDe, m.precoMontagemAte), {
+    path: ['precoMontagemAte'],
+    error: erroFaixa,
+  })
+  .refine((m) => faixaValida(m.precoDesmontageemDe, m.precoDesmontageemAte), {
+    path: ['precoDesmontageemAte'],
+    error: erroFaixa,
+  })
