@@ -18,7 +18,7 @@ Site profissional para a **JC Montagem**, empresa de montagem e desmontagem de m
 
 ### 1. Instalar dependências
 
-Use o Node.js 22, indicado em `.nvmrc`.
+Use o Node.js 24, indicado em `.nvmrc`.
 
 ```bash
 npm install
