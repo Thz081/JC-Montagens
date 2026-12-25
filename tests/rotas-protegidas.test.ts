@@ -24,6 +24,19 @@ const rotas: [string, string, () => Promise<object>][] = [
   ['POST', 'portfolio', () => import('@/app/api/portfolio/route')],
   ['DELETE', 'admin/portfolio/1', () => import('@/app/api/admin/portfolio/[id]/route')],
   ['POST', 'blog', () => import('@/app/api/blog/route')],
+  ['GET', 'admin/configuracoes', () => import('@/app/api/admin/configuracoes/route')],
+  ['POST', 'admin/configuracoes', () => import('@/app/api/admin/configuracoes/route')],
+  ['PATCH', 'admin/contatos/1', () => import('@/app/api/admin/contatos/[id]/route')],
+  ['GET', 'admin/moveis', () => import('@/app/api/admin/moveis/route')],
+  ['POST', 'admin/moveis', () => import('@/app/api/admin/moveis/route')],
+  ['PUT', 'admin/moveis/1', () => import('@/app/api/admin/moveis/[id]/route')],
+  ['PATCH', 'admin/moveis/1', () => import('@/app/api/admin/moveis/[id]/route')],
+  ['DELETE', 'admin/moveis/1', () => import('@/app/api/admin/moveis/[id]/route')],
+  ['GET', 'admin/servicos', () => import('@/app/api/admin/servicos/route')],
+  ['POST', 'admin/servicos', () => import('@/app/api/admin/servicos/route')],
+  ['PUT', 'admin/servicos/1', () => import('@/app/api/admin/servicos/[id]/route')],
+  ['PATCH', 'admin/servicos/1', () => import('@/app/api/admin/servicos/[id]/route')],
+  ['DELETE', 'admin/servicos/1', () => import('@/app/api/admin/servicos/[id]/route')],
 ]
 
 describe('rotas administrativas sem sessão', () => {

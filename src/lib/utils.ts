@@ -68,3 +68,9 @@ export function formatarTelefone(valor: string): string {
   if (resto.length <= corte) return `(${ddd}) ${resto}`
   return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`
 }
+
+/** Número no formato que o wa.me aceita: só dígitos, com o código do Brasil. */
+export function numeroWhatsApp(telefone: string): string {
+  const numeros = telefone.replace(/\D/g, '').replace(/^0+/, '')
+  return numeros.length > 11 && numeros.startsWith('55') ? numeros : `55${numeros}`
+}

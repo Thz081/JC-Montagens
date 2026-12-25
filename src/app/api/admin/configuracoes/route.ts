@@ -1,63 +1,37 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { configuracoes } from '@/lib/db/schema'
-import { eq } from 'drizzle-orm'
-import { auth } from '@/lib/auth'
+import { exigirAdmin } from '@/lib/api-auth'
+import { respostaDeErro } from '@/lib/api-erros'
+import { configuracoesSchema } from '@/lib/validations/configuracoes'
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
-    const session = await auth()
-    if (!session) {
-      return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-    }
+    const negado = await exigirAdmin()
+    if (negado) return negado
 
-    const results = await db.select().from(configuracoes)
-    return NextResponse.json({ data: results })
-  } catch (error) {
-    console.error('Configuracoes GET error:', error)
-    return NextResponse.json({ error: 'Erro interno' }, { status: 500 })
+    return NextResponse.json({ data: await db.select().from(configuracoes) })
+  } catch (erro) {
+    return respostaDeErro(erro)
   }
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const session = await auth()
-    if (!session) {
-      return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
-    }
+    const negado = await exigirAdmin()
+    if (negado) return negado
 
-    const body = await req.json()
-
-    // Salvar cada configuração
-    for (const [chave, valor] of Object.entries(body)) {
-      // Verificar se já existe
-      const existing = await db
-        .select()
-        .from(configuracoes)
-        .where(eq(configuracoes.chave, chave))
-        .limit(1)
-
-      if (existing.length > 0) {
-        // Atualizar
-        await db
-          .update(configuracoes)
-          .set({
-            valor: String(valor),
-            atualizadoEm: new Date(),
-          })
-          .where(eq(configuracoes.chave, chave))
-      } else {
-        // Inserir
-        await db.insert(configuracoes).values({
-          chave,
-          valor: String(valor),
-        })
+    const enviadas = Object.entries(configuracoesSchema.parse(await req.json()))
+    await db.transaction(async (tx) => {
+      for (const [chave, valor] of enviadas) {
+        await tx
+          .insert(configuracoes)
+          .values({ chave, valor })
+          .onConflictDoUpdate({ target: configuracoes.chave, set: { valor, atualizadoEm: new Date() } })
       }
-    }
-
+    })
     return NextResponse.json({ success: true })
-  } catch (error) {
-    console.error('Configuracoes POST error:', error)
-    return NextResponse.json({ error: 'Erro interno' }, { status: 500 })
+  } catch (erro) {
+    return respostaDeErro(erro)
   }
 }
