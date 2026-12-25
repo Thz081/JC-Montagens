@@ -146,7 +146,7 @@ export default function AdminAgendamentosPage() {
         </div>
       </div>
 
-      {erroAgenda && <p role="alert" className="mb-4 rounded-lg border border-red-400 p-3 text-red-700 dark:text-red-300">{erroAgenda}</p>}
+      {erroAgenda && <p role="alert" className="mb-4 rounded-lg border border-red-400 p-3 text-red-700">{erroAgenda}</p>}
 
       {/* Tabs */}
       <div className="flex gap-1 bg-gray-100 rounded-lg p-1 mb-6 w-fit">

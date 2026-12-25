@@ -121,8 +121,8 @@ export default async function AdminDashboard() {
   return (
     <div className="p-6">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
-        <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
+        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <p className="text-gray-500 text-sm mt-1">
           Visão geral da JC Montagem
         </p>
       </div>
@@ -135,17 +135,17 @@ export default async function AdminDashboard() {
             <Link
               key={i}
               href={card.href}
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow"
+              className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${card.color}`}>
                   <Icon className="w-5 h-5" />
                 </div>
               </div>
-              <p className="text-3xl font-extrabold text-gray-900 dark:text-white">
+              <p className="text-3xl font-extrabold text-gray-900">
                 {card.value}
               </p>
-              <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
+              <p className="text-gray-500 text-sm mt-1">
                 {card.label}
               </p>
             </Link>
@@ -156,9 +156,9 @@ export default async function AdminDashboard() {
       {/* Listas */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Próximos agendamentos */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-bold text-gray-900 dark:text-white">Próximos agendamentos</h2>
+            <h2 className="font-bold text-gray-900">Próximos agendamentos</h2>
             <Link href="/admin/agendamentos" className="text-xs text-amarelo hover:underline">
               Ver todos
             </Link>
@@ -173,10 +173,10 @@ export default async function AdminDashboard() {
               {proximosAgendamentos.map((ag) => (
                 <div
                   key={ag.id}
-                  className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-700 last:border-0"
+                  className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0"
                 >
                   <div>
-                    <p className="font-medium text-sm text-gray-900 dark:text-white">
+                    <p className="font-medium text-sm text-gray-900">
                       {ag.clienteNome}
                     </p>
                     <p className="text-xs text-gray-500">
@@ -203,9 +203,9 @@ export default async function AdminDashboard() {
         </div>
 
         {/* Contatos recentes */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-bold text-gray-900 dark:text-white">Contatos recentes</h2>
+            <h2 className="font-bold text-gray-900">Contatos recentes</h2>
             <Link href="/admin/contatos" className="text-xs text-amarelo hover:underline">
               Ver todos
             </Link>
@@ -220,10 +220,10 @@ export default async function AdminDashboard() {
               {contatosRecentes.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-700 last:border-0"
+                  className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0"
                 >
                   <div>
-                    <p className="font-medium text-sm text-gray-900 dark:text-white">
+                    <p className="font-medium text-sm text-gray-900">
                       {c.nome}
                     </p>
                     <p className="text-xs text-gray-500">{c.telefone}</p>

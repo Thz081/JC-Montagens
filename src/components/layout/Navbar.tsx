@@ -17,9 +17,23 @@ const navLinks = [
   { href: '/contato', label: 'Contato' },
 ]
 
+/** O CSS escolhe o ícone, porque o servidor não sabe o tema guardado no aparelho. */
+function BotaoTema() {
+  const { resolvedTheme, setTheme } = useTheme()
+  return (
+    <button
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+      className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+      aria-label="Alternar modo escuro"
+    >
+      <Sun className="hidden dark:block w-5 h-5 text-amarelo" />
+      <Moon className="dark:hidden w-5 h-5 text-gray-600" />
+    </button>
+  )
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const { theme, setTheme } = useTheme()
 
   useEffect(() => {
     if (!isOpen) return
@@ -72,17 +86,7 @@ export default function Navbar() {
               <Phone className="w-4 h-4" />
               <span className="hidden lg:inline">{EMPRESA.telefone1}</span>
             </a>
-            <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
-              aria-label="Alternar modo escuro"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-5 h-5 text-amarelo" />
-              ) : (
-                <Moon className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-              )}
-            </button>
+            <BotaoTema />
             <Link
               href="/agendamento"
               className="btn-primary text-sm py-2 px-4"
@@ -93,17 +97,7 @@ export default function Navbar() {
 
           {/* Dark mode toggle + Mobile menu button */}
           <div className="md:hidden flex items-center gap-2">
-            <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"
-              aria-label="Alternar modo escuro"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-5 h-5 text-amarelo" />
-              ) : (
-                <Moon className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-              )}
-            </button>
+            <BotaoTema />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:bg-gray-800 transition-colors"

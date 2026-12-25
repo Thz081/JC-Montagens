@@ -15,7 +15,8 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    // O painel é sempre claro, mesmo com o modo escuro do site ligado.
+    <div className="flex h-dvh overflow-hidden text-gray-900 [color-scheme:light]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex w-64 flex-shrink-0 bg-preto">
         <AdminSidebar />
