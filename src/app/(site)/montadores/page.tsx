@@ -1,8 +1,7 @@
 import { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { Wrench, Users, Award, Heart, MapPin, Star, Zap } from 'lucide-react'
-import WhatsAppButton from '@/components/shared/WhatsAppButton'
+import FotoComReserva from '@/components/shared/FotoComReserva'
 import { WHATSAPP_MESSAGES } from '@/lib/constants'
 import { db } from '@/lib/db'
 import { configuracoes } from '@/lib/db/schema'
@@ -92,15 +91,7 @@ export default async function MontadoresPage() {
       ])
     ).catch(() => { console.error('Nao foi possivel carregar as fotos dos montadores'); return [] })
 
-  const fotoJosinaldo =
-    configs.find((c) => c.chave === 'montador_josinaldo_foto_url')?.valor ?? null
-  const fotoThiago =
-    configs.find((c) => c.chave === 'montador_thiago_foto_url')?.valor ?? null
-
-  const fotos: Record<string, string | null> = {
-    montador_josinaldo_foto_url: fotoJosinaldo,
-    montador_thiago_foto_url: fotoThiago,
-  }
+  const fotos = Object.fromEntries(configs.map((c) => [c.chave, c.valor]))
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900">
@@ -146,7 +137,6 @@ export default async function MontadoresPage() {
           <h2 className="text-3xl font-bold text-center mb-16 text-gray-900 dark:text-white">Nossa Dupla</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {montadores.map((montador, idx) => {
-              const fotoUrl = fotos[montador.fotoChave]
               return (
                 <div
                   key={idx}
@@ -155,18 +145,12 @@ export default async function MontadoresPage() {
                   {/* Foto */}
                   <div className="relative h-64 bg-gradient-to-b from-amarelo/20 to-gray-200 dark:to-gray-600 flex items-center justify-center">
                     <div className="w-40 h-40 rounded-full border-4 border-amarelo bg-gray-300 dark:bg-gray-600 flex items-center justify-center overflow-hidden">
-                      {fotoUrl ? (
-                        <Image
-                          src={fotoUrl}
-                          alt={montador.nome}
-                          width={160}
-                          height={160}
-                          className="w-full h-full object-cover"
-                          onError={() => {}}
-                        />
-                      ) : (
-                        <Wrench className="w-20 h-20 text-gray-400" />
-                      )}
+                      <FotoComReserva
+                        url={fotos[montador.fotoChave]}
+                        descricao={montador.nome}
+                        tamanho={160}
+                        reserva={<Wrench aria-hidden="true" className="w-20 h-20 text-gray-400" />}
+                      />
                     </div>
                   </div>
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { configuracoesSchema } from '@/lib/validations/configuracoes'
 import { errosPorCampo } from '@/lib/validations/campos'
 import { movelSchema } from '@/lib/validations/movel'
 import { servicoSchema } from '@/lib/validations/servico'
@@ -59,4 +60,17 @@ describe('cadastro de serviços', () => {
     expect(servicoSchema.parse({ nome: 'Conserto', slug: 'conserto', tipo: 'conserto', tempoEstimadoMin: '', precoDe: '' }))
       .toMatchObject({ tempoEstimadoMin: null, precoDe: null, precoAte: null })
   })
+})
+
+describe('configurações', () => {
+  it('grava só as chaves enviadas', () => {
+    expect(configuracoesSchema.parse({ montador_thiago_foto_url: 'https://exemplo.com/foto.jpg' }))
+      .toEqual({ montador_thiago_foto_url: 'https://exemplo.com/foto.jpg' })
+    expect(configuracoesSchema.parse({ montador_thiago_foto_url: '' })).toEqual({ montador_thiago_foto_url: null })
+  })
+
+  it.each([{ chave: 'x', valor: 'y' }, { montador_thiago_foto_url: 'javascript:alert(1)' }])(
+    'recusa chave desconhecida e endereço inválido: %o',
+    (dados) => expect(configuracoesSchema.safeParse(dados).success).toBe(false)
+  )
 })
