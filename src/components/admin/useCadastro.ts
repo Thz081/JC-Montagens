@@ -71,12 +71,13 @@ export function useCadastro<T extends Item>(rota: string, vazio: Formulario) {
       aberto === 'novo' || !aberto
         ? await pedir(rota, 'POST', form)
         : await pedir(`${rota}/${aberto.id}`, 'PUT', form)
-    setSalvando(false)
+    if (resposta.ok) {
+      await carregar()
+      setAberto(null)
+    }
     setErro(resposta.error ?? '')
     setCampos(resposta.campos ?? {})
-    if (!resposta.ok) return
-    setAberto(null)
-    await carregar()
+    setSalvando(false)
   }
 
   const alternarAtivo = async (item: T) => {
