@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Phone, Mail, MapPin, Clock, Instagram } from 'lucide-react'
+import { Phone, Mail, MapPin, Clock } from 'lucide-react'
+import { InstagramIcon } from '@/components/shared/InstagramIcon'
 import { EMPRESA, HORARIOS, getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/lib/constants'
 
 export default function Footer() {
@@ -102,7 +103,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-gray-400 hover:text-amarelo transition-colors text-sm"
                 >
-                  <Instagram className="w-4 h-4 text-amarelo flex-shrink-0" />
+                  <InstagramIcon className="w-4 h-4 text-amarelo flex-shrink-0" />
                   {EMPRESA.instagram}
                 </a>
               </li>

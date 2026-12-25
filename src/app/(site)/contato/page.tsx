@@ -2,7 +2,8 @@
 
 import type { Metadata } from 'next'
 import { useState } from 'react'
-import { Phone, Mail, MapPin, Clock, Instagram, Send } from 'lucide-react'
+import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react'
+import { InstagramIcon } from '@/components/shared/InstagramIcon'
 import { EMPRESA, HORARIOS, getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/lib/constants'
 import PageHero from '@/components/layout/PageHero'
 
@@ -214,7 +215,7 @@ export default function ContatoPage() {
 
                 <a href={EMPRESA.instagramUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-amarelo-claro dark:hover:bg-gray-700 transition-colors">
                   <div className="w-10 h-10 bg-amarelo rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Instagram className="w-5 h-5 text-preto" />
+                    <InstagramIcon className="w-5 h-5 text-preto" />
                   </div>
                   <div>
                     <p className="text-xs text-gray-500 dark:text-gray-400">Instagram</p>
