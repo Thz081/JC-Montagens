@@ -7,12 +7,12 @@ import { portfolio } from '@/lib/db/schema'
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const negado = await exigirAdmin()
   if (negado) return negado
 
-  const id = lerId(params.id)
+  const id = lerId((await params).id)
   if (!id) return NextResponse.json({ error: 'Trabalho inválido' }, { status: 400 })
 
   try {

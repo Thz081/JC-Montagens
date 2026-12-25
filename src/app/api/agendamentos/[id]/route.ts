@@ -9,13 +9,13 @@ const atualizacaoSchema = z.strictObject({
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const negado = await exigirAdmin()
     if (negado) return negado
 
-    const id = lerId(params.id)
+    const id = lerId((await params).id)
     if (!id) return NextResponse.json({ error: 'Agendamento inválido' }, { status: 400 })
 
     const body = atualizacaoSchema.safeParse(await req.json())
@@ -40,13 +40,13 @@ export async function PATCH(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const negado = await exigirAdmin()
     if (negado) return negado
 
-    const id = lerId(params.id)
+    const id = lerId((await params).id)
     if (!id) return NextResponse.json({ error: 'Agendamento inválido' }, { status: 400 })
 
     await excluirAgendamento(id)
