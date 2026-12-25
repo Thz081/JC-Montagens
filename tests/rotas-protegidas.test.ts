@@ -8,8 +8,8 @@ vi.mock('@/lib/db', () => ({
   db: new Proxy({}, { get: (_, metodo) => acessoAoBanco(metodo) }),
 }))
 
-type Rota = (req: NextRequest, contexto: { params: { id: string } }) => Promise<Response>
-const contexto = { params: { id: '1' } }
+type Rota = (req: NextRequest, contexto: { params: Promise<{ id: string }> }) => Promise<Response>
+const contexto = { params: Promise.resolve({ id: '1' }) }
 
 const rotas: [string, string, () => Promise<object>][] = [
   ['GET', 'agendamentos', () => import('@/app/api/agendamentos/route')],

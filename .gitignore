@@ -12,3 +12,6 @@ coverage/
 # Configuração local e segredos
 .env*
 !/.env.example
+
+# Gerado pelo Next
+next-env.d.ts

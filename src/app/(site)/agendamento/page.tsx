@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronRight, Calendar, Clock, User, CheckCircle2, AlertCircle } from 'lucide-react'
@@ -552,12 +553,12 @@ const TelaSuccesso = ({ numeroAgendamento, dados }: any) => {
         >
           💬 Avisar pelo WhatsApp
         </a>
-        <a
+        <Link
           href="/"
           className="flex-1 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white py-3 rounded-lg font-semibold hover:bg-gray-300"
         >
           ← Voltar ao início
-        </a>
+        </Link>
       </div>
     </motion.div>
   )

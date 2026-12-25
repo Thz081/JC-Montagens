@@ -6,7 +6,7 @@ Site profissional para a **JC Montagem**, empresa de montagem e desmontagem de m
 
 | Tecnologia   | Versão          | Uso                 |
 | ------------ | --------------- | ------------------- |
-| Next.js      | 14 (App Router) | Framework principal |
+| Next.js      | 16 (App Router) | Framework principal |
 | TypeScript   | 5               | Tipagem estática    |
 | Tailwind CSS | 3               | Estilização         |
 | Drizzle ORM  | latest          | ORM para PostgreSQL |
@@ -18,7 +18,7 @@ Site profissional para a **JC Montagem**, empresa de montagem e desmontagem de m
 
 ### 1. Instalar dependências
 
-Use o Node.js 22, indicado em `.nvmrc`.
+Use o Node.js 24, indicado em `.nvmrc`.
 
 ```bash
 npm install

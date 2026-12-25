@@ -12,11 +12,12 @@ export const dynamic = 'force-dynamic'
 const carregar = cache(buscarTrabalho)
 
 interface Props {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const trabalho = await carregar(params.slug)
+  const { slug } = await params
+  const trabalho = await carregar(slug)
   if (!trabalho) return { title: 'Trabalho não encontrado' }
   return {
     title: trabalho.titulo,
@@ -25,7 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PortfolioItemPage({ params }: Props) {
-  const trabalho = await carregar(params.slug)
+  const { slug } = await params
+  const trabalho = await carregar(slug)
   if (!trabalho) notFound()
 
   const fotos = [trabalho.fotoDestaque, ...(trabalho.fotos ?? [])].filter((foto): foto is string => Boolean(foto))

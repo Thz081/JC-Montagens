@@ -133,11 +133,12 @@ Antes de comprar um móvel novo, consulte nosso serviço de conserto. Na maioria
 }
 
 interface Props {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const servico = servicosData[params.slug]
+  const { slug } = await params
+  const servico = servicosData[slug]
   if (!servico) return {}
 
   return {
@@ -151,8 +152,9 @@ export async function generateStaticParams() {
   return Object.keys(servicosData).map((slug) => ({ slug }))
 }
 
-export default function ServicoPage({ params }: Props) {
-  const servico = servicosData[params.slug]
+export default async function ServicoPage({ params }: Props) {
+  const { slug } = await params
+  const servico = servicosData[slug]
   if (!servico) notFound()
 
   const jsonLd = {
@@ -245,7 +247,7 @@ export default function ServicoPage({ params }: Props) {
                 </div>
 
                 <a
-                  href={getWhatsAppUrl(WHATSAPP_MESSAGES.porServico?.[params.slug as string] ?? WHATSAPP_MESSAGES.padrao)}
+                  href={getWhatsAppUrl(WHATSAPP_MESSAGES.porServico?.[slug] ?? WHATSAPP_MESSAGES.padrao)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary w-full justify-center text-sm"

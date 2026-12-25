@@ -101,11 +101,12 @@ Atendemos em Jaboatão dos Guararapes, Recife e Cabo de Santo Agostinho.`,
 }
 
 interface Props {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = postsData[params.slug]
+  const { slug } = await params
+  const post = postsData[slug]
   if (!post) return {}
   return {
     title: post.titulo,
@@ -123,8 +124,9 @@ export async function generateStaticParams() {
   return Object.keys(postsData).map((slug) => ({ slug }))
 }
 
-export default function BlogPostPage({ params }: Props) {
-  const post = postsData[params.slug]
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params
+  const post = postsData[slug]
   if (!post) notFound()
 
   const jsonLd = {

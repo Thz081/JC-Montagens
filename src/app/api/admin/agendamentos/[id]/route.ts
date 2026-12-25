@@ -9,14 +9,14 @@ const updateSchema = z.object({
   observacoes: z.string().max(1000).optional(),
 })
 
-export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const negado = await exigirAdmin()
   if (negado) return negado
 
   try {
     const body = await req.json()
     const data = updateSchema.parse(body)
-    const id = lerId(params.id)
+    const id = lerId((await params).id)
     if (!id) return NextResponse.json({ error: 'Agendamento inválido' }, { status: 400 })
 
     const resultado = await atualizarAgendamento(id, {
@@ -36,12 +36,12 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   }
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const negado = await exigirAdmin()
   if (negado) return negado
 
   try {
-    const id = lerId(params.id)
+    const id = lerId((await params).id)
     if (!id) return NextResponse.json({ error: 'Agendamento inválido' }, { status: 400 })
     await excluirAgendamento(id)
     return NextResponse.json({ success: true })

@@ -28,7 +28,7 @@ const movelSchema = z.object({
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await auth()
@@ -36,7 +36,7 @@ export async function PUT(
       return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
     }
 
-    const id = parseInt(params.id)
+    const id = parseInt((await params).id)
     const body = await req.json()
     const data = movelSchema.parse(body)
 
@@ -85,7 +85,7 @@ export async function PUT(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await auth()
@@ -93,7 +93,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
     }
 
-    const id = parseInt(params.id)
+    const id = parseInt((await params).id)
     await db.delete(moveis).where(eq(moveis.id, id))
 
     return NextResponse.json({ success: true })
@@ -105,7 +105,7 @@ export async function DELETE(
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await auth()
@@ -113,7 +113,7 @@ export async function PATCH(
       return NextResponse.json({ error: 'Não autenticado' }, { status: 401 })
     }
 
-    const id = parseInt(params.id)
+    const id = parseInt((await params).id)
     const body = await req.json()
     const { ativo, destaque } = body
 
