@@ -5,13 +5,7 @@ const nextConfig = {
   
   // Otimização de bundle
   experimental: {
-    optimizePackageImports: [
-      'framer-motion',
-      'lucide-react',
-      '@radix-ui/react-accordion',
-      '@radix-ui/react-dialog',
-      '@radix-ui/react-select',
-    ],
+    optimizePackageImports: ['framer-motion', 'lucide-react'],
   },
   
   images: {
@@ -48,7 +42,7 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: https: blob:",
-              "connect-src 'self' https://api.resend.com https://uploadthing.com",
+              "connect-src 'self'",
               "frame-src https://www.google.com https://maps.google.com",
             ].join('; '),
           },
