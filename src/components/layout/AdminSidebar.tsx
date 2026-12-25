@@ -9,9 +9,7 @@ import {
   Package,
   Wrench,
   Image as ImageIcon,
-  FileText,
   Star,
-  Clock,
   Settings,
   MessageSquare,
   Upload,
@@ -25,11 +23,9 @@ const navItems = [
   { href: '/admin/moveis', label: 'Móveis', icon: Package },
   { href: '/admin/servicos', label: 'Serviços', icon: Wrench },
   { href: '/admin/portfolio', label: 'Portfólio', icon: ImageIcon },
-  { href: '/admin/blog', label: 'Blog', icon: FileText },
   { href: '/admin/avaliacoes', label: 'Avaliações', icon: Star },
   { href: '/admin/contatos', label: 'Contatos', icon: MessageSquare },
-  { href: '/admin/horarios', label: 'Horários', icon: Clock },
-  { href: '/admin/uploads', label: 'Uploads', icon: Upload },
+  { href: '/admin/uploads', label: 'Fotos', icon: Upload },
   { href: '/admin/configuracoes', label: 'Configurações', icon: Settings },
 ]
 

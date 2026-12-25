@@ -1,7 +1,7 @@
 import { useId } from 'react'
 
 const estilo =
-  'w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-amarelo aria-invalid:border-red-500'
+  'w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-amarelo aria-[invalid=true]:border-red-600'
 
 interface CampoProps {
   rotulo: string
